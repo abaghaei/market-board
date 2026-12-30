@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "symbol": "GOLD_18K_IRR",
+      "name": "طلای ۱۸ عیار",
+      "currency": "IRT",
+      "chg_7d": 0.11,
+      "chg_30d": -0.72
+    },
+    {
+      "symbol": "COIN_EMAMI_IRR",
+      "name": "سکه امامی",
+      "currency": "IRT",
+      "chg_7d": 0.5,
+      "chg_30d": -3.25
+    },
+    {
+      "symbol": "USDT_IRR",
+      "name": "تتر (USDT)",
+      "currency": "IRT",
+      "chg_7d": 1.65,
+      "chg_30d": -0.94
+    },
+    {
+      "symbol": "USD_IRR_FREE",
+      "name": "دلار آزاد",
+      "currency": "IRT",
+      "chg_7d": 0.21,
+      "chg_30d": 2.4
+    },
+    {
+      "symbol": "XAU_USD",
+      "name": "اونس جهانی طلا",
+      "currency": "USD",
+      "chg_7d": -1.43,
+      "chg_30d": -0.35
+    }
+  ],
+  "updated_iso": "2026-12-30T09:39:29.865226+03:30"
+}

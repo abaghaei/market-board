@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>تابلوی تتر، طلا و سکه</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <meta name="theme-color" content="#d4a63a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="تتر و طلا" />
+
+  <style>
+    @font-face {
+      font-family: "VazirmatnLocal";
+      src: url("Vazirmatn.ttf") format("truetype");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "VazirmatnLocal";
+      src: url("Vazirmatn-ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+      font-display: swap;
+    }
+
+    :root {
+      --ground: #F5F6F8;
+      --card: #FFFFFF;
+      --fill: #F1F2F5;
+      --text: #111214;
+      --quiet: #666B75;
+      --faint: #98A0AB;
+      --key: #111214;
+      --on-key: #FFFFFF;
+      --up: #0E8A52;
+      --up-bg: rgba(14, 138, 82, 0.10);
+      --down: #C83737;
+      --down-bg: rgba(200, 55, 55, 0.10);
+      --flat: #666B75;
+      --flat-bg: rgba(102, 107, 117, 0.10);
+      --warn: #B26B00;
+      --chart-line: #111214;
+      --chart-fill: rgba(17, 18, 20, 0.08);
+      --backdrop: rgba(0, 0, 0, 0.42);
+      --radius-card: 20px;
+      --radius-part: 12px;
+      --c-usdt: #0E8A52;
+      --c-usd: #2563EB;
+      --c-funds: #D97706;
+      --c-bars: #9333EA;
+      --c-gold: #DC2626;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #0F1013;
+        --card: #1A1C21;
+        --fill: rgba(255, 255, 255, 0.07);
+        --text: #F4F5F7;
+        --quiet: #B0B6C2;
+        --faint: #78808E;
+        --key: #F4F5F7;
+        --on-key: #111214;
+        --up: #34D38B;
+        --up-bg: rgba(52, 211, 139, 0.14);
+        --down: #F87171;
+        --down-bg: rgba(248, 113, 113, 0.14);
+        --flat: #B0B6C2;
+        --flat-bg: rgba(176, 182, 194, 0.14);
+        --warn: #FBBF24;
+        --chart-line: #F4F5F7;
+        --chart-fill: rgba(244, 245, 247, 0.10);
+        --backdrop: rgba(0, 0, 0, 0.65);
+        --c-usdt: #34D38B;
+        --c-usd: #60A5FA;
+        --c-funds: #FBBF24;
+        --c-bars: #C084FC;
+        --c-gold: #F87171;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: "VazirmatnLocal", system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-tap-highlight-color: transparent;
+      direction: rtl;
+    }
+
+    body {
+      padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .num, .en {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 2px 2px;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin-top: 2px;
+      font-size: 13px;
+      color: var(--quiet);
+    }
+
+    .refresh-btn {
+      appearance: none;
+      border: 0;
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 120ms ease-out, opacity 120ms ease-out;
+      flex-shrink: 0;
+    }
+    .refresh-btn:active { transform: scale(0.96); }
+    .refresh-btn.loading { opacity: 0.65; pointer-events: none; }
+
+    .spin {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 50%;
+    }
+    .refresh-btn.loading .spin { animation: rot 0.7s linear infinite; }
+    @keyframes rot { to { transform: rotate(360deg); } }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 700px) {
+      .grid-main {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+      .span-all { grid-column: 1 / -1; }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-card);
+      padding: 18px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-meta {
+      font-size: 12px;
+      color: var(--quiet);
+    }
+
+    .chart-link-btn {
+      appearance: none;
+      border: 0;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .chart-link-btn:active { transform: scale(0.95); }
+    .chart-link-btn.active { background: var(--key); color: var(--on-key); }
+
+    .hero-price {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hero-unit {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--quiet);
+    }
+
+    .meta-pills {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--quiet);
+    }
+
+    .meta-pill {
+      background: var(--fill);
+      border-radius: 999px;
+      padding: 4px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .row {
+      background: var(--fill);
+      border-radius: var(--radius-part);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 58px;
+    }
+
+    .row.tappable {
+      width: 100%;
+      border: 0;
+      color: inherit;
+      font-family: inherit;
+      text-align: right;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .row.tappable:active { transform: scale(0.985); }
+
+    .row-main {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .row-title {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .row-sub {
+      font-size: 12px;
+      color: var(--quiet);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .row-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .row-price {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      line-height: 1.4;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+    .badge.up { color: var(--up); background: var(--up-bg); }
+    .badge.down { color: var(--down); background: var(--down-bg); }
+    .badge.flat { color: var(--flat); background: var(--flat-bg); }
+
+    .stale-tag { font-size: 11px; color: var(--warn); font-weight: 600; }
+    .tag-min { font-size: 11px; font-weight: 600; color: var(--up); }
+    .tag-max { font-size: 11px; font-weight: 600; color: var(--down); }
+
+    .tap-hint {
+      font-size: 11px;
+      color: var(--faint);
+      font-weight: 500;
+    }
+
+    /* FX strip */
+    .fx-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .fx-grid { grid-template-columns: 1fr; }
+    }
+    .fx-tile {
+      appearance: none;
+      border: 0;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      border-radius: var(--radius-part);
+      padding: 12px 14px;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 120ms ease-out;
+    }
+    .fx-tile:active { transform: scale(0.97); }
+    .fx-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--quiet);
+      font-weight: 600;
+    }
+    .fx-tile-price {
+      font-size: 19px;
+      font-weight: 800;
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .fx-tile-unit { font-size: 11px; color: var(--quiet); font-weight: 500; }
+    .fund-nav-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--quiet);
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    /* Portfolio */
+    .portfolio-total-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .portfolio-tmn {
+      font-size: 26px;
+      font-weight: 800;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .portfolio-usdt {
+      font-size: 14px;
+      color: var(--quiet);
+      font-weight: 600;
+    }
+    .pnl-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pnl-pill {
+      background: var(--fill);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Donut chart */
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--fill);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .donut-svg {
+      width: 116px;
+      height: 116px;
+      flex-shrink: 0;
+      transform: rotate(-90deg);
+    }
+    .donut-legend {
+      flex: 1;
+      min-width: 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .legend-right {
+      color: var(--quiet);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hold-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 600px) {
+      .hold-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .hold-field {
+      background: var(--fill);
+      border-radius: var(--radius-part);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .hold-field:focus-within {
+      box-shadow: inset 0 0 0 2px var(--key);
+    }
+    .hold-field label {
+      font-size: 11px;
+      color: var(--quiet);
+    }
+    .hold-field input {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      width: 100%;
+      outline: none;
+      direction: ltr;
+      text-align: right;
+      min-height: 26px;
+    }
+    .avg-input-wrap {
+      display: none;
+      border-top: 1px dashed rgba(128, 134, 145, 0.25);
+      margin-top: 4px;
+      padding-top: 4px;
+    }
+    .show-avg .avg-input-wrap { display: block; }
+    .avg-input-wrap input {
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 22px;
+    }
+    .hold-val {
+      font-size: 11px;
+      color: var(--quiet);
+      min-height: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .hold-pnl-up { color: var(--up); font-weight: 600; }
+    .hold-pnl-down { color: var(--down); font-weight: 600; }
+
+    /* Compare Returns */
+    .cmp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .cmp-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 64px;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .cmp-name {
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cmp-track {
+      height: 12px;
+      background: var(--fill);
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cmp-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 220ms ease-out;
+    }
+    .cmp-fill.up { background: var(--up); }
+    .cmp-fill.down { background: var(--down); }
+    .cmp-fill.flat { background: var(--faint); }
+    .cmp-val {
+      text-align: left;
+      font-weight: 800;
+      font-size: 12.5px;
+    }
+
+    /* Converter */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 520px) {
+      .calc-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .field {
+      background: var(--fill);
+      border-radius: var(--radius-part);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field label { font-size: 12px; color: var(--quiet); }
+    .field input, .field select {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      outline: none;
+      width: 100%;
+      min-height: 28px;
+    }
+    .field input { direction: ltr; text-align: right; }
+    .field:focus-within { box-shadow: inset 0 0 0 2px var(--key); }
+
+    /* Target Alerts */
+    .alert-form {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1.2fr auto;
+      gap: 8px;
+      align-items: end;
+    }
+    @media (max-width: 620px) {
+      .alert-form {
+        grid-template-columns: 1fr 1fr;
+      }
+      .alert-submit { grid-column: 1 / -1; }
+    }
+    .alert-submit {
+      appearance: none;
+      border: 0;
+      background: var(--key);
+      color: var(--on-key);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      height: 48px;
+      padding: 0 18px;
+      border-radius: var(--radius-part);
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .alert-submit:active { transform: scale(0.97); }
+    .alert-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .alert-item {
+      background: var(--fill);
+      border-radius: var(--radius-part);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .alert-del {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--down);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .alert-del:active { background: var(--down-bg); }
+    .alert-msg {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--quiet);
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .chip {
+      appearance: none;
+      border: 0;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .chip:active { transform: scale(0.96); }
+    .chip.active { background: var(--key); color: var(--on-key); }
+
+    /* Bottom sheet chart modal */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+      padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    }
+    .sheet-backdrop.open { display: flex; }
+
+    .sheet {
+      background: var(--card);
+      width: 100%;
+      max-width: 560px;
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sheet-title { margin: 0; font-size: 17px; font-weight: 800; }
+    .close-btn {
+      appearance: none;
+      border: 0;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .chart-stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--quiet);
+    }
+    .chart-box {
+      width: 100%;
+      height: 190px;
+      background: var(--fill);
+      border-radius: 16px;
+      padding: 12px 10px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .chart-box svg {
+      width: 100%;
+      height: 135px;
+      display: block;
+      overflow: visible;
+    }
+    .chart-axis {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--quiet);
+      direction: ltr;
+    }
+
+    .foot {
+      font-size: 12px;
+      color: var(--quiet);
+      line-height: 1.7;
+      padding: 2px 4px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .empty-msg { color: var(--quiet); font-size: 14px; padding: 12px 0; }
+
+    /* Help ? buttons & title-with-help */
+    .title-help {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .help-dot {
+      appearance: none;
+      border: 0;
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 50%;
+      background: var(--fill);
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 120ms ease-out, background 120ms ease-out;
+      vertical-align: middle;
+    }
+    .help-dot:active { transform: scale(0.9); }
+    .help-dot-sm {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      font-size: 11px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .help-btn {
+      appearance: none;
+      border: 0;
+      background: var(--card);
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      height: 44px;
+      padding: 0 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 120ms ease-out;
+    }
+    .help-btn:active { transform: scale(0.96); }
+
+    /* Help glossary list */
+    .help-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 62vh;
+      overflow-y: auto;
+      padding-left: 2px;
+    }
+    .help-entry {
+      background: var(--fill);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .help-entry-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .help-entry-body {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--quiet);
+    }
+    .help-entry-ex {
+      margin-top: 6px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--card);
+      border-radius: 10px;
+      padding: 6px 10px;
+    }
+
+    /* Best exchange / arbitrage strip */
+    .arb-strip {
+      margin-top: 10px;
+      background: var(--fill);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 12px;
+    }
+    @media (max-width: 500px) {
+      .arb-strip { grid-template-columns: 1fr 1fr; }
+      .arb-strip > :last-child { grid-column: 1 / -1; }
+    }
+    .arb-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .arb-label { font-size: 11px; color: var(--quiet); }
+    .arb-val { font-size: 13px; font-weight: 800; color: var(--text); }
+
+    /* Portfolio history chart */
+    .port-chart-wrap {
+      background: var(--fill);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .port-chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .port-chart-svg {
+      width: 100%;
+      height: 110px;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Implied USD table/grid */
+    .imp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (min-width: 600px) {
+      .imp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .imp-tile {
+      background: var(--fill);
+      border-radius: var(--radius-part);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .imp-name { font-size: 12.5px; font-weight: 700; color: var(--text); }
+    .imp-price { font-size: 16px; font-weight: 800; }
+    .imp-sub { font-size: 11px; color: var(--quiet); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+
+    /* Breakeven & DCA forms */
+    .be-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (min-width: 640px) {
+      .be-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .be-result {
+      margin-top: 12px;
+      background: var(--fill);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .be-result { grid-template-columns: 1fr; gap: 8px; }
+    }
+    .be-stat-label { font-size: 11.5px; color: var(--quiet); }
+    .be-stat-val { font-size: 16px; font-weight: 800; margin-top: 2px; }
+
+    .dca-form {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr 1.1fr 0.8fr auto;
+      gap: 8px;
+      align-items: end;
+    }
+    @media (max-width: 680px) {
+      .dca-form { grid-template-columns: 1fr 1fr; }
+      .dca-submit { grid-column: 1 / -1; }
+    }
+    .dca-summary {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dca-sum-card {
+      background: var(--fill);
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dca-sum-info { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; }
+    .apply-btn {
+      appearance: none;
+      border: 0;
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .apply-btn:active { transform: scale(0.96); }
+    .dca-trades {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .dca-trade-row {
+      background: var(--card);
+      border: 1px solid rgba(128, 134, 145, 0.16);
+      border-radius: 11px;
+      padding: 8px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title-block">
+        <h1>تابلوی تتر، طلا و سکه</h1>
+        <div class="subtitle" id="status-line">قیمت ها به تومان · برای نمودار روی هر مورد بزن</div>
+      </div>
+      <div class="header-actions">
+        <button class="help-btn" id="open-all-help" type="button" aria-label="راهنمای اصطلاحات">؟ راهنما</button>
+        <button class="refresh-btn" id="refresh-btn" type="button">
+          <span class="spin" aria-hidden="true"></span>
+          <span>بروزرسانی</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="grid-main">
+      <!-- FX & Global Card -->
+      <section class="card span-all" aria-label="ارز و اونس جهانی">
+        <div class="card-head" style="margin-bottom:10px;">
+          <h2 class="card-title">دلار، یورو و اونس جهانی</h2>
+          <span class="card-meta">برای نمودار ۷/۳۰ روزه لمس کن</span>
+        </div>
+        <div class="fx-grid" id="fx-grid">
+          <div class="empty-msg">در حال گرفتن قیمت...</div>
+        </div>
+      </section>
+
+      <!-- USDT Card -->
+      <section class="card" aria-label="قیمت تتر">
+        <div class="card-head">
+          <span class="title-help">
+            <h2 class="card-title">تتر (<bdi dir="ltr" class="en">USDT</bdi>)</h2>
+            <button class="help-dot help-dot-sm" type="button" data-help="usdt_usd" aria-label="توضیح اختلاف تتر و دلار">؟</button>
+          </span>
+          <button class="chart-link-btn" id="usdt-chart-btn" type="button">نمودار تتر</button>
+        </div>
+        <div class="hero-price">
+          <bdi dir="ltr" class="num" id="usdt-avg">—</bdi>
+          <span class="hero-unit">تومان میانگین</span>
+        </div>
+        <div class="meta-pills" id="usdt-pills"></div>
+        <div class="arb-strip" id="arb-strip" style="display:none;"></div>
+        <div class="list" id="usdt-list">
+          <div class="empty-msg">در حال گرفتن قیمت...</div>
+        </div>
+      </section>
+
+      <!-- Gold & Coin Card -->
+      <section class="card" aria-label="قیمت طلا و سکه">
+        <div class="card-head">
+          <span class="title-help">
+            <h2 class="card-title">طلا و سکه</h2>
+            <button class="help-dot help-dot-sm" type="button" data-help="coin_bubble" aria-label="توضیح حباب سکه">؟</button>
+          </span>
+          <span class="card-meta" id="gc-time">بروزرسانی هر نیم ساعت</span>
+        </div>
+        <div class="list" id="gc-list" style="margin-top:0;">
+          <div class="empty-msg">در حال گرفتن قیمت...</div>
+        </div>
+      </section>
+
+      <!-- Gold Funds Card with NAV & Bubble -->
+      <section class="card span-all" aria-label="صندوق های طلا">
+        <div class="card-head" style="margin-bottom:10px;">
+          <span class="title-help">
+            <h2 class="card-title">صندوق های طلا (هر واحد)</h2>
+            <button class="help-dot help-dot-sm" type="button" data-help="fund_discount" aria-label="توضیح تخفیف و NAV">؟</button>
+          </span>
+          <span class="card-meta" id="gf-time">حباب منفی = پایین تر از <bdi dir="ltr" class="en">NAV</bdi></span>
+        </div>
+        <div class="fx-grid" id="gf-grid">
+          <div class="empty-msg">در حال گرفتن قیمت...</div>
+        </div>
+      </section>
+
+      <!-- Gold Bars Card -->
+      <section class="card span-all" aria-label="شمش های طلای ۱۸ عیار">
+        <div class="card-head" style="margin-bottom:10px;">
+          <h2 class="card-title">شمش های طلای ۱۸ عیار</h2>
+          <span class="card-meta" id="gb-time">قیمت زنده هر عدد</span>
+        </div>
+        <div class="fx-grid" id="gb-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+          <div class="empty-msg">در حال گرفتن قیمت...</div>
+        </div>
+      </section>
+
+      <!-- Implied USD Card -->
+      <section class="card span-all" aria-label="دلار ضمنی">
+        <div class="card-head" style="margin-bottom:10px;">
+          <span class="title-help">
+            <h2 class="card-title">دلارِ ضمنی (مقایسه با دلار آزاد)</h2>
+            <button class="help-dot help-dot-sm" type="button" data-help="implied_usd" aria-label="توضیح دلار ضمنی">؟</button>
+          </span>
+          <span class="card-meta" id="imp-meta">کدوم دارایی الان با دلار ارزون تری معامله میشه؟</span>
+        </div>
+        <div class="imp-grid" id="imp-grid">
+          <div class="empty-msg">در حال محاسبه دلار ضمنی...</div>
+        </div>
+      </section>
+
+      <!-- Portfolio Card with Donut + PnL + Daily Snapshot -->
+      <section class="card span-all" id="portfolio-card" aria-label="ارزش سبد شخصی">
+        <div class="card-head" style="margin-bottom:8px;">
+          <h2 class="card-title">سبد دارایی من</h2>
+          <button class="chart-link-btn" id="toggle-avg-btn" type="button">میانگین خرید و سود/زیان</button>
+        </div>
+        <div class="portfolio-total-bar">
+          <div class="portfolio-tmn">
+            <bdi dir="ltr" class="num" id="port-total-tmn">۰</bdi>
+            <span class="hero-unit">تومان</span>
+          </div>
+          <div class="portfolio-usdt">معادل <bdi dir="ltr" class="num" id="port-total-usdt">۰</bdi> <bdi dir="ltr" class="en">USDT</bdi></div>
+        </div>
+        <div class="pnl-strip" id="pnl-strip" style="display:none;"></div>
+        <div class="port-chart-wrap" id="port-chart-wrap" style="display:none;">
+          <div class="port-chart-head">
+            <span class="title-help">
+              <span>روند ارزش کل سبد</span>
+              <button class="help-dot help-dot-sm" type="button" data-help="port_history" aria-label="توضیح روند ارزش سبد">؟</button>
+            </span>
+            <div style="display:flex; gap:6px;">
+              <button class="chart-link-btn active" id="pchart-tmn-btn" type="button">تومان</button>
+              <button class="chart-link-btn" id="pchart-usdt-btn" type="button"><bdi dir="ltr" class="en">USDT</bdi></button>
+            </div>
+          </div>
+          <div id="port-chart-body"></div>
+        </div>
+        <div class="donut-wrap" id="donut-wrap" style="display:none;">
+          <svg class="donut-svg" viewBox="0 0 120 120" id="donut-svg"></svg>
+          <div class="donut-legend" id="donut-legend"></div>
+        </div>
+        <div class="hold-grid" id="hold-grid"></div>
+      </section>
+
+      <!-- DCA / Trade Log Card -->
+      <section class="card span-all" aria-label="دفترچه خریدها و میانگین‌ساز">
+        <div class="card-head" style="margin-bottom:10px;">
+          <span class="title-help">
+            <h2 class="card-title">ثبت خریدها و میانگین‌ساز (<bdi dir="ltr" class="en">DCA</bdi>)</h2>
+            <button class="help-dot help-dot-sm" type="button" data-help="dca" aria-label="توضیح میانگین‌ساز">؟</button>
+          </span>
+          <span class="card-meta">میانگین خرید موزون خودکار</span>
+        </div>
+        <form class="dca-form" id="dca-form">
+          <div class="field">
+            <label for="dca-asset">دارایی</label>
+            <select id="dca-asset">
+              <option value="usdt">تتر میانگین</option>
+              <option value="usd">دلار آزاد</option>
+              <option value="gold18">طلای ۱۸ عیار (گرم)</option>
+              <option value="fund_tala">صندوق طلا (پارسیان)</option>
+              <option value="fund_ayar">صندوق عیار (مفید)</option>
+              <option value="fund_kahroba">صندوق کهربا</option>
+              <option value="bar_milli">شمش میلی ۱ گرمی</option>
+              <option value="bar_zarbod">شمش زربد ۵ گرمی</option>
+              <option value="emami">سکه امامی</option>
+              <option value="half">نیم سکه</option>
+              <option value="quarter">ربع سکه</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dca-qty">تعداد / مقدار</label>
+            <input id="dca-qty" type="text" inputmode="decimal" placeholder="مثلاً ۱۰" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="dca-price">قیمت خرید واحد (تومان)</label>
+            <input id="dca-price" type="text" inputmode="numeric" placeholder="مثلاً ۱۷۵۰۰" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="dca-fee">کارمزد %</label>
+            <input id="dca-fee" type="text" inputmode="decimal" placeholder="۰" autocomplete="off">
+          </div>
+          <button class="alert-submit dca-submit" type="submit">ثبت خرید</button>
+        </form>
+        <div class="alert-msg" id="dca-msg"></div>
+        <div class="dca-summary" id="dca-summary"></div>
+        <div class="dca-trades" id="dca-trades"></div>
+      </section>
+
+      <!-- Breakeven & Fee Calculator Card -->
+      <section class="card span-all" aria-label="ماشین‌حساب کارمزد و نقطه سر‌به‌سر">
+        <div class="card-head" style="margin-bottom:10px;">
+          <span class="title-help">
+            <h2 class="card-title">ماشین‌حساب کارمزد و نقطهٔ سربه‌سر</h2>
+            <button class="help-dot help-dot-sm" type="button" data-help="breakeven" aria-label="توضیح نقطه سربه‌سر">؟</button>
+          </span>
+          <span class="card-meta">با احتساب کارمزد خرید و فروش</span>
+        </div>
+        <div class="chip-row" id="be-presets">
+          <button type="button" class="chip" data-buy="0.12" data-sell="0.12">صندوق طلا (۰.۱۲٪ / ۰.۱۲٪)</button>
+          <button type="button" class="chip" data-buy="0.25" data-sell="0.25">تتر صرافی (۰.۲۵٪ / ۰.۲۵٪)</button>
+          <button type="button" class="chip" data-buy="1" data-sell="1">شمش / آب‌شده (۱٪ / ۱٪)</button>
+          <button type="button" class="chip" data-buy="10" data-sell="0">طلای زینتی (۱۰٪ / ۰٪)</button>
+        </div>
+        <div class="be-grid">
+          <div class="field">
+            <label for="be-asset">دارایی (پر کردن خودکار)</label>
+            <select id="be-asset">
+              <option value="gold18">طلای ۱۸ عیار</option>
+              <option value="fund_tala">صندوق طلا (پارسیان)</option>
+              <option value="fund_ayar">صندوق عیار (مفید)</option>
+              <option value="fund_kahroba">صندوق کهربا</option>
+              <option value="bar_milli">شمش میلی ۱ گرمی</option>
+              <option value="bar_zarbod">شمش زربد ۵ گرمی</option>
+              <option value="usdt">تتر میانگین</option>
+              <option value="emami">سکه امامی</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="be-buy-price">قیمت خرید (تومان)</label>
+            <input id="be-buy-price" type="text" inputmode="numeric" placeholder="۰" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="be-buy-fee">کارمزد / اجرت خرید (%)</label>
+            <input id="be-buy-fee" type="text" inputmode="decimal" value="0.12" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="be-sell-fee">کارمزد / اسپرد فروش (%)</label>
+            <input id="be-sell-fee" type="text" inputmode="decimal" value="0.12" autocomplete="off">
+          </div>
+        </div>
+        <div class="be-result" id="be-result">
+          <div>
+            <div class="be-stat-label">قیمت سربه‌سر (برای بدون ضرر فروختن)</div>
+            <div class="be-stat-val"><bdi dir="ltr" class="num" id="be-price-out">—</bdi> <span style="font-size:12px; color:var(--quiet); font-weight:500;">تومان</span></div>
+          </div>
+          <div>
+            <div class="be-stat-label">رشد لازم از قیمت خرید</div>
+            <div class="be-stat-val" id="be-pct-out">—</div>
+          </div>
+          <div>
+            <div class="be-stat-label">وضعیت روی قیمت زندهٔ الان</div>
+            <div class="be-stat-val" id="be-live-out">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compare Returns Card -->
+      <section class="card span-all" aria-label="مقایسه بازدهی">
+        <div class="card-head" style="margin-bottom:10px;">
+          <h2 class="card-title">مقایسه بازدهی</h2>
+          <div style="display:flex; gap:6px;">
+            <button class="chart-link-btn active" id="cmp-7-btn" type="button">۷ روزه</button>
+            <button class="chart-link-btn" id="cmp-30-btn" type="button">۳۰ روزه</button>
+          </div>
+        </div>
+        <div class="cmp-list" id="cmp-list">
+          <div class="empty-msg">در حال محاسبه بازدهی...</div>
+        </div>
+      </section>
+
+      <!-- Custom Target Alerts Card -->
+      <section class="card span-all" aria-label="آلارم قیمت هدف">
+        <div class="card-head" style="margin-bottom:10px;">
+          <h2 class="card-title">آلارم قیمت هدف من</h2>
+          <span class="card-meta">بررسی خودکار هر نیم ساعت</span>
+        </div>
+        <form class="alert-form" id="alert-form">
+          <div class="field">
+            <label for="alert-asset">دارایی</label>
+            <select id="alert-asset">
+              <option value="gold18">طلای ۱۸ عیار (گرم)</option>
+              <option value="gold24">طلای ۲۴ عیار (گرم)</option>
+              <option value="usdt">تتر میانگین</option>
+              <option value="usd">دلار آزاد</option>
+              <option value="fund_tala">صندوق طلا (پارسیان)</option>
+              <option value="fund_ayar">صندوق عیار (مفید)</option>
+              <option value="fund_kahroba">صندوق کهربا</option>
+              <option value="bar_milli">شمش میلی ۱ گرمی</option>
+              <option value="bar_zarbod">شمش زربد ۵ گرمی</option>
+              <option value="emami">سکه امامی</option>
+              <option value="half">نیم سکه</option>
+              <option value="quarter">ربع سکه</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="alert-dir">شرط</label>
+            <select id="alert-dir">
+              <option value="below">پایین تر یا مساوی</option>
+              <option value="above">بالاتر یا مساوی</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="alert-price">قیمت هدف (تومان)</label>
+            <input id="alert-price" type="text" inputmode="numeric" placeholder="مثلاً ۲۵۰۰۰۰۰۰" autocomplete="off">
+          </div>
+          <button class="alert-submit" type="submit">ثبت آلارم</button>
+        </form>
+        <div class="alert-msg" id="alert-msg"></div>
+        <div class="alert-list" id="alert-list"></div>
+      </section>
+
+      <!-- Quick USDT/Toman Converter -->
+      <section class="card span-all" aria-label="مبدل سریع تتر و تومان">
+        <div class="card-head" style="margin-bottom:10px;">
+          <h2 class="card-title">مبدل سریع تتر و تومان</h2>
+          <span class="card-meta" id="calc-rate-label">بر اساس میانگین</span>
+        </div>
+        <div class="chip-row" id="calc-chips"></div>
+        <div class="calc-grid">
+          <div class="field">
+            <label for="in-usdt">مبلغ تتر (<bdi dir="ltr" class="en">USDT</bdi>)</label>
+            <input id="in-usdt" type="text" inputmode="decimal" placeholder="100" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="in-tmn">معادل تومان (<bdi dir="ltr" class="en">IRT</bdi>)</label>
+            <input id="in-tmn" type="text" inputmode="numeric" placeholder="۰" autocomplete="off">
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="foot">
+      <span>منابع: نوبیتکس، بیت پین و والکس · <bdi dir="ltr" class="en">tgju / iran-market</bdi> · <bdi dir="ltr" class="en">NAV</bdi> از <bdi dir="ltr" class="en">soodino</bdi></span>
+      <span>رمزینکس روی <bdi dir="ltr" class="en">IP</bdi> غیرایرانی بسته است.</span>
+    </div>
+  </div>
+
+  <!-- Help / Glossary Bottom Sheet -->
+  <div class="sheet-backdrop" id="help-sheet" role="dialog" aria-modal="true" aria-labelledby="help-sheet-title">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="help-sheet-title">راهنمای اصطلاحات</h3>
+        <button class="close-btn" id="help-close" type="button">بستن</button>
+      </div>
+      <div class="help-list" id="help-list"></div>
+    </div>
+  </div>
+
+  <!-- History Chart Modal -->
+  <div class="sheet-backdrop" id="chart-sheet" role="dialog" aria-modal="true" aria-labelledby="chart-title">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="chart-title">نمودار</h3>
+        <button class="close-btn" id="chart-close" type="button">بستن</button>
+      </div>
+      <div class="chip-row" style="margin-bottom:0;">
+        <button class="chip active" id="range-7" type="button">۷ روزه</button>
+        <button class="chip" id="range-30" type="button">۳۰ روزه</button>
+      </div>
+      <div class="chart-stats" id="chart-stats"></div>
+      <div class="chart-box" id="chart-box">
+        <div class="empty-msg" style="text-align:center; padding-top:60px;">در حال گرفتن تاریخچه...</div>
+      </div>
+    </div>
+  </div>
+
+    <script>
+    // Static GitHub Pages PWA adapter: maps api/* to data/*.json and localStorage (100% private per device)
+    (function () {
+      const K_SNAP = "mb_snapshots_v1";
+      const K_TRADES = "mb_trades_v1";
+      const K_ALERTS = "mb_alerts_v1";
+      const ASSET_LABELS = {
+        usdt: "تتر (میانگین)", usd: "دلار آزاد", gold18: "طلای ۱۸ عیار", gold24: "طلای ۲۴ عیار",
+        emami: "سکه امامی", half: "نیم سکه", quarter: "ربع سکه",
+        fund_tala: "صندوق طلا (س. کالای پارسیان)", fund_ayar: "صندوق عیار (مفید)",
+        fund_kahroba: "صندوق کهربا", bar_milli: "شمش میلی ۱ گرمی", bar_zarbod: "شمش زربد ۵ گرمی"
+      };
+      const loadArr = (k) => { try { const v = JSON.parse(localStorage.getItem(k) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };
+      const saveArr = (k, a) => { try { localStorage.setItem(k, JSON.stringify(a)); } catch {} };
+      const jsonRes = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
+      const origFetch = window.fetch.bind(window);
+      const todayKey = () => new Date().toISOString().slice(0, 10);
+
+      window.fetch = async function (input, init) {
+        const url = typeof input === "string" ? input : (input && input.url) || "";
+        const method = ((init && init.method) || "GET").toUpperCase();
+        const bodyObj = (() => { try { return init && init.body ? JSON.parse(init.body) : {}; } catch { return {}; } })();
+
+        if (url.startsWith("api/prices")) {
+          const r = await origFetch("data/latest.json?t=" + Date.now(), { cache: "no-store" });
+          const d = await r.json();
+          d.snapshots = loadArr(K_SNAP);
+          d.trades = loadArr(K_TRADES);
+          d.target_alerts = loadArr(K_ALERTS);
+          return jsonRes(d);
+        }
+        if (url.startsWith("api/compare")) {
+          return origFetch("data/compare.json?t=" + Date.now(), { cache: "no-store" });
+        }
+        if (url.startsWith("api/history/")) {
+          const sym = decodeURIComponent(url.replace("api/history/", "").split("?")[0]);
+          return origFetch("data/history/" + encodeURIComponent(sym) + ".json?t=" + Date.now(), { cache: "no-store" });
+        }
+        if (url === "api/snapshot" && method === "POST") {
+          const tmn = Number(bodyObj.total_tmn || 0);
+          const usdt = Number(bodyObj.total_usdt || 0);
+          let snaps = loadArr(K_SNAP);
+          if (tmn > 0) {
+            const byD = Object.fromEntries(snaps.map(s => [s.date, s]));
+            byD[todayKey()] = { date: todayKey(), total_tmn: Math.round(tmn), total_usdt: Math.round(usdt * 10) / 10 };
+            snaps = Object.values(byD).sort((a, b) => a.date.localeCompare(b.date)).slice(-90);
+            saveArr(K_SNAP, snaps);
+          }
+          return jsonRes({ snapshots: snaps });
+        }
+        if (url === "api/trades" && method === "POST") {
+          const trades = loadArr(K_TRADES);
+          const item = {
+            id: Math.random().toString(16).slice(2, 12),
+            asset_id: bodyObj.asset_id,
+            name: ASSET_LABELS[bodyObj.asset_id] || bodyObj.asset_id,
+            qty: Number(bodyObj.qty || 0),
+            unit_price: Math.round(Number(bodyObj.unit_price || 0)),
+            fee_pct: Number(bodyObj.fee_pct || 0),
+            note: String(bodyObj.note || "").slice(0, 60),
+            date: bodyObj.date || todayKey(),
+            created_at: new Date().toISOString().slice(0, 16).replace("T", " ")
+          };
+          trades.unshift(item);
+          saveArr(K_TRADES, trades.slice(0, 200));
+          return jsonRes({ trade: item, trades: loadArr(K_TRADES) }, 201);
+        }
+        if (url.startsWith("api/trades/") && method === "DELETE") {
+          const id = decodeURIComponent(url.replace("api/trades/", ""));
+          const next = loadArr(K_TRADES).filter(t => t.id !== id);
+          saveArr(K_TRADES, next);
+          return jsonRes({ trades: next });
+        }
+        if (url === "api/target-alerts" && method === "POST") {
+          const alerts = loadArr(K_ALERTS);
+          const item = {
+            id: Math.random().toString(16).slice(2, 12),
+            asset_id: bodyObj.asset_id,
+            name: ASSET_LABELS[bodyObj.asset_id] || bodyObj.asset_id,
+            direction: bodyObj.direction,
+            target_price: Math.round(Number(bodyObj.target_price || 0)),
+            created_at: new Date().toISOString().slice(0, 16).replace("T", " "),
+            triggered: false, triggered_at: null, triggered_price: null
+          };
+          alerts.unshift(item);
+          saveArr(K_ALERTS, alerts.slice(0, 30));
+          return jsonRes({ alert: item, alerts: loadArr(K_ALERTS) }, 201);
+        }
+        if (url.startsWith("api/target-alerts/") && method === "DELETE") {
+          const id = decodeURIComponent(url.replace("api/target-alerts/", ""));
+          const next = loadArr(K_ALERTS).filter(a => a.id !== id);
+          saveArr(K_ALERTS, next);
+          return jsonRes({ alerts: next });
+        }
+        return origFetch(input, init);
+      };
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+      }
+    })();
+  </script>
+
+  <script>
+    (function () {
+      let currentData = window.initialData || null;
+      let selectedRateId = localStorage.getItem("calc_rate_id") || "avg";
+      let activeInput = "usdt";
+      let activeChart = { symbol: null, name: "", currency: "IRT", range: 7, data: null };
+      let compareRange = 7;
+      let compareData = null;
+      let snapshots = (currentData && Array.isArray(currentData.snapshots)) ? currentData.snapshots : [];
+      let trades = (currentData && Array.isArray(currentData.trades)) ? currentData.trades : [];
+      let portChartMode = "tmn";
+      let snapshotSavedKey = "";
+      let showAvgInputs = sessionStorage.getItem("show_avg_inputs") === "1";
+      const histMemCache = {};
+
+      const HELP_TERMS = {
+        fund_discount: {
+          title: "تخفیف، حباب صندوق و NAV چیست؟",
+          body: "NAV ارزش واقعی طلای پشتوانهٔ هر واحد صندوقه. وقتی قیمت معامله روی تابلو پایین‌تر از NAV باشه، بهش «تخفیف» (حباب منفی، سبز) می‌گیم و وقتی بالاتر باشه «حباب مثبت» (قرمز).",
+          ex: () => {
+            const f = (currentData?.gold_funds || []).find(x => x.nav);
+            if (!f) return "مثال: اگر NAV صندوق ۱۸٬۰۰۰ و قیمت تابلو ۱۷٬۸۰۰ باشه، یعنی حدود ۱.۱٪ تخفیف داره.";
+            const b = Number(f.bubble_pct || 0);
+            const lbl = b < 0 ? "تخفیف" : "حباب";
+            return `مثال زنده (${f.name}): تابلو ${fmtInt(f.price)} در برابر NAV ${fmtInt(f.nav)} تومان ← ${fmtPct(b)} (${lbl}). چون NAV معمولاً روزی یک‌بار آپدیت میشه، همیشه به معنی سود تضمینی نیست.`;
+          },
+        },
+        implied_usd: {
+          title: "دلارِ ضمنی چیه؟",
+          body: "اگر قیمت یه سکه، طلای ۱۸ عیار یا صندوق طلا رو بر ارزش دلاری طلای خالصش (بر اساس اونس جهانی) تقسیم کنیم، می‌فهمیم اون دارایی الان با چه «نرخ دلاری» داره تو بازار ایران معامله میشه. هر چی به دلار آزاد نزدیک‌تر یا پایین‌تر باشه، ارزون‌تره.",
+          ex: () => {
+            const g18 = (currentData?.implied_usd || []).find(x => x.id === "gold18");
+            const usd = currentData?.usd_price;
+            if (!g18 || !usd) return "مثال: اگر دلار آزاد ۲۹۰٬۰۰۰ باشه و سکه با دلار ۳۲۰٬۰۰۰ معامله بشه، یعنی سکه گرون‌تره.";
+            return `مثال زنده: دلار آزاد ${fmtInt(usd)} تومان، ولی طلای ۱۸ عیار الان با دلار ضمنی ${fmtInt(g18.implied_usd)} تومان معامله میشه (${fmtPct(g18.diff_vs_usd_pct)} نسبت به دلار آزاد).`;
+          },
+        },
+        coin_bubble: {
+          title: "حباب سکه چیه؟",
+          body: "تفاوت قیمت بازار سکه با ارزش واقعی طلای داخلش (به‌اضافه حق ضرب و دلار آزاد). حباب بالا یعنی موقع ریزش بازار، ریسک افت سکه از طلای ۱۸ عیار بیشتره.",
+          ex: () => {
+            const em = (currentData?.gold_coins || []).find(x => x.id === "emami");
+            if (!em || em.bubble == null) return "درصد حباب پایین‌تر = قیمت نزدیک‌تر به ارزش ذاتی طلای سکه.";
+            return `مثال زنده (سکه امامی): حدود ${fmtInt(em.bubble)} تومان (${fmtPct(em.bubble_pct || 0)}) بالاتر از ارزش ذاتی طلای داخلش.`;
+          },
+        },
+        usdt_usd: {
+          title: "اختلاف تتر با دلار و آربیتراژ صرافی‌ها",
+          body: "تتر (USDT) معادل دلاره ولی در ایران به‌دلیل تقاضای ۲۴ ساعته ممکنه چند هزار تومان بالاتر یا پایین‌تر از دلار آزاد باشه. همچنین بین صرافی‌های نوبیتکس، بیت‌پین و والکس اختلاف لحظه‌ای قیمت وجود داره (آربیتراژ): ارزون‌ترین جا برای خرید، گرون‌ترین جا برای فروش.",
+          ex: () => {
+            if (!currentData?.usdt_spread) return "";
+            return `الان بهترین خرید در ${currentData.best_buy_ex || "—"} (${fmtInt(currentData.usdt_min)} تومان) و بهترین فروش در ${currentData.best_sell_ex || "—"} (${fmtInt(currentData.usdt_max)} تومان) هست — اختلاف ${fmtInt(currentData.usdt_spread)} تومان.`;
+          },
+        },
+        port_history: {
+          title: "نمودار رشد کل سبد",
+          body: "هر روزی که مینی‌اپ رو باز کنی، ارزش کل سبدت به تومان و تتر (USDT) ذخیره میشه. مقایسه به تتر بهت نشون میده آیا قدرت خرید واقعیت بالا رفته یا فقط به‌خاطر تورم و رشد دلار، عدد تومانی بزرگ‌تر شده!",
+          ex: () => `تا الان ${toFaDigits(snapshots.length)} روز اسنپ‌شات ثبت شده.`,
+        },
+        dca: {
+          title: "میانگین‌ساز خودکار (DCA) چیه؟",
+          body: "وقتی یه دارایی رو در چند نوبت و با قیمت‌های مختلف می‌خری، به جای حساب کردن دستی میانگین، هر خرید رو اینجا ثبت می‌کنی. مینی‌اپ خودش «میانگین خرید موزون» (با احتساب کارمزد) و سود/زیان کل رو حساب می‌کنه و با یک دکمه می‌تونی بریزی تو سبد بالا.",
+          ex: () => "مثال: ۱ گرم طلا به ۲۴ میلیون + ۲ گرم به ۲۷ میلیون ← میانگین خریدت ۲۶ میلیون میشه، نه ۲۵.۵!",
+        },
+        breakeven: {
+          title: "نقطهٔ سربه‌سر (Break-even) چیه؟",
+          body: "حداقل قیمتی که باید دارایی رو بفروشی تا نه سود کنی و نه ضرر — بعد از کم کردن کارمزد/اجرت موقع خرید و کارمزد/اسپرد موقع فروش.",
+          ex: () => "مثال: اگه طلای زینتی رو با ۱۰٪ اجرت بخری، باید حداقل ۱۰٪ گرون‌تر بفروشی تا تازه سربه‌سر بشی!",
+        },
+      };
+
+      function openHelpSheet(termKey) {
+        const sheet = document.getElementById("help-sheet");
+        const title = document.getElementById("help-sheet-title");
+        const list = document.getElementById("help-list");
+        list.innerHTML = "";
+        const keys = termKey && HELP_TERMS[termKey] ? [termKey] : Object.keys(HELP_TERMS);
+        title.textContent = termKey && HELP_TERMS[termKey] ? HELP_TERMS[termKey].title : "راهنمای اصطلاحات تابلو";
+        keys.forEach(k => {
+          const t = HELP_TERMS[k];
+          const exText = typeof t.ex === "function" ? t.ex() : (t.ex || "");
+          const entry = document.createElement("div");
+          entry.className = "help-entry";
+          entry.innerHTML = `
+            ${keys.length > 1 ? `<div class="help-entry-title">${t.title}</div>` : ""}
+            <div class="help-entry-body">${t.body}</div>
+            ${exText ? `<div class="help-entry-ex">${exText}</div>` : ""}
+          `;
+          list.appendChild(entry);
+        });
+        sheet.classList.add("open");
+      }
+
+      document.querySelectorAll("[data-help]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openHelpSheet(btn.getAttribute("data-help"));
+        });
+      });
+      document.getElementById("open-all-help").addEventListener("click", () => openHelpSheet(null));
+      document.getElementById("help-close").addEventListener("click", () => {
+        document.getElementById("help-sheet").classList.remove("open");
+      });
+      document.getElementById("help-sheet").addEventListener("click", (e) => {
+        if (e.target.id === "help-sheet") document.getElementById("help-sheet").classList.remove("open");
+      });
+
+      const HOLDINGS = [
+        { key: "hold_usdt", avgKey: "avg_usdt", id: "usdt", label: "تتر (USDT)", group: "usdt" },
+        { key: "hold_usd", avgKey: "avg_usd", id: "usd", label: "دلار آزاد (USD)", group: "usd" },
+        { key: "hold_gold18", avgKey: "avg_gold18", id: "gold18", label: "طلای ۱۸ عیار (گرم)", group: "gold" },
+        { key: "hold_bar_milli", avgKey: "avg_bar_milli", id: "bar_milli", label: "شمش میلی ۱ گرمی ۱۸ عیار (عدد)", group: "bars" },
+        { key: "hold_bar_zarbod", avgKey: "avg_bar_zarbod", id: "bar_zarbod", label: "شمش زربد ۵ گرمی ۱۸ عیار (عدد)", group: "bars" },
+        { key: "hold_fund_tala", avgKey: "avg_fund_tala", id: "fund_tala", label: "صندوق طلا · س. کالای پارسیان (واحد)", group: "funds" },
+        { key: "hold_fund_ayar", avgKey: "avg_fund_ayar", id: "fund_ayar", label: "صندوق عیار · مفید (واحد)", group: "funds" },
+        { key: "hold_fund_kahroba", avgKey: "avg_fund_kahroba", id: "fund_kahroba", label: "صندوق کهربا (واحد)", group: "funds" },
+        { key: "hold_emami", avgKey: "avg_emami", id: "emami", label: "سکه امامی (عدد)", group: "gold" },
+        { key: "hold_half", avgKey: "avg_half", id: "half", label: "نیم سکه (عدد)", group: "gold" },
+        { key: "hold_quarter", avgKey: "avg_quarter", id: "quarter", label: "ربع سکه (عدد)", group: "gold" },
+      ];
+
+      const GROUPS = [
+        { id: "usdt", label: "تتر", color: "var(--c-usdt)" },
+        { id: "usd", label: "دلار آزاد", color: "var(--c-usd)" },
+        { id: "funds", label: "صندوق های طلا", color: "var(--c-funds)" },
+        { id: "bars", label: "شمش ۱۸ عیار", color: "var(--c-bars)" },
+        { id: "gold", label: "طلا و سکه", color: "var(--c-gold)" },
+      ];
+
+      function toFaDigits(s) {
+        return String(s).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+      }
+
+      function fmtInt(n) {
+        if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
+        return toFaDigits(Math.round(Number(n)).toLocaleString("en-US"));
+      }
+
+      function fmtPrice(n, currency) {
+        if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
+        if (currency === "USD") return "$" + toFaDigits(Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+        return fmtInt(n);
+      }
+
+      function fmtPct(p) {
+        const val = Number(p || 0);
+        const sign = val > 0 ? "+" : "";
+        return toFaDigits(`${sign}${val.toFixed(2)}%`);
+      }
+
+      function badgeClass(p) {
+        const val = Number(p || 0);
+        if (val > 0.005) return "up";
+        if (val < -0.005) return "down";
+        return "flat";
+      }
+
+      function parseNum(s) {
+        if (!s) return NaN;
+        const clean = String(s)
+          .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+          .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+          .replace(/[,٬_\s]/g, "");
+        return parseFloat(clean);
+      }
+
+      function getPriceById(id) {
+        if (!currentData) return 0;
+        if (id === "usdt") return currentData.usdt_avg || 0;
+        if (id === "usd") return currentData.usd_price || 0;
+        const gc = (currentData.gold_coins || []).find(x => x.id === id);
+        if (gc) return gc.price || 0;
+        const gf = (currentData.gold_funds || []).find(x => x.id === id);
+        if (gf) return gf.price || 0;
+        const gb = (currentData.gold_bars || []).find(x => x.id === id);
+        if (gb) return gb.price || 0;
+        return 0;
+      }
+
+      function buildHoldingsUI() {
+        const grid = document.getElementById("hold-grid");
+        grid.innerHTML = "";
+        HOLDINGS.forEach(h => {
+          const wrap = document.createElement("div");
+          wrap.className = "hold-field";
+          const saved = localStorage.getItem(h.key) || "";
+          const savedAvg = localStorage.getItem(h.avgKey) || "";
+          wrap.innerHTML = `
+            <label for="${h.key}">${h.label}</label>
+            <input id="${h.key}" type="text" inputmode="decimal" placeholder="۰" value="${saved}" autocomplete="off">
+            <div class="avg-input-wrap">
+              <label for="${h.avgKey}">میانگین خرید (تومان)</label>
+              <input id="${h.avgKey}" type="text" inputmode="numeric" placeholder="اختیاری" value="${savedAvg}" autocomplete="off">
+            </div>
+            <div class="hold-val" id="val-${h.id}"></div>
+          `;
+          const inp = wrap.querySelector("#" + h.key);
+          inp.addEventListener("input", () => {
+            const v = inp.value.trim();
+            if (v === "") localStorage.removeItem(h.key);
+            else localStorage.setItem(h.key, v);
+            updatePortfolioTotals();
+          });
+          const avgInp = wrap.querySelector("#" + h.avgKey);
+          avgInp.addEventListener("input", () => {
+            const v = avgInp.value.trim();
+            if (v === "") localStorage.removeItem(h.avgKey);
+            else localStorage.setItem(h.avgKey, v);
+            updatePortfolioTotals();
+          });
+          grid.appendChild(wrap);
+        });
+        applyAvgToggle();
+      }
+
+      function applyAvgToggle() {
+        const card = document.getElementById("portfolio-card");
+        const btn = document.getElementById("toggle-avg-btn");
+        card.classList.toggle("show-avg", showAvgInputs);
+        btn.classList.toggle("active", showAvgInputs);
+      }
+
+      document.getElementById("toggle-avg-btn").addEventListener("click", () => {
+        showAvgInputs = !showAvgInputs;
+        sessionStorage.setItem("show_avg_inputs", showAvgInputs ? "1" : "0");
+        applyAvgToggle();
+      });
+
+      function renderDonut(groupTotals, total) {
+        const wrap = document.getElementById("donut-wrap");
+        const svg = document.getElementById("donut-svg");
+        const legend = document.getElementById("donut-legend");
+        if (!total || total <= 0) {
+          wrap.style.display = "none";
+          return;
+        }
+        wrap.style.display = "flex";
+        const r = 44;
+        const c = 2 * Math.PI * r;
+        let offset = 0;
+        svg.innerHTML = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--card)" stroke-width="18"></circle>`;
+        legend.innerHTML = "";
+
+        GROUPS.map(g => ({ ...g, val: groupTotals[g.id] || 0 }))
+          .filter(g => g.val > 0)
+          .sort((a, b) => b.val - a.val)
+          .forEach(g => {
+            const frac = g.val / total;
+            const dash = frac * c;
+            const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            circle.setAttribute("cx", "60");
+            circle.setAttribute("cy", "60");
+            circle.setAttribute("r", String(r));
+            circle.setAttribute("fill", "none");
+            circle.setAttribute("stroke", g.color);
+            circle.setAttribute("stroke-width", "18");
+            circle.setAttribute("stroke-dasharray", `${dash.toFixed(2)} ${(c - dash).toFixed(2)}`);
+            circle.setAttribute("stroke-dashoffset", String((-offset).toFixed(2)));
+            svg.appendChild(circle);
+            offset += dash;
+
+            const row = document.createElement("div");
+            row.className = "legend-row";
+            row.innerHTML = `
+              <span class="legend-left"><span class="legend-dot" style="background:${g.color};"></span>${g.label}</span>
+              <span class="legend-right"><bdi dir="ltr" class="num">${toFaDigits((frac * 100).toFixed(1))}%</bdi></span>
+            `;
+            legend.appendChild(row);
+          });
+      }
+
+      function saveSnapshotIfNeeded(totalTmn, totalUsdt) {
+        if (!totalTmn || totalTmn <= 0) return;
+        const key = `${Math.round(totalTmn / 1000)}`;
+        if (key === snapshotSavedKey) return;
+        snapshotSavedKey = key;
+        fetch("api/snapshot", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ total_tmn: Math.round(totalTmn), total_usdt: Number(totalUsdt.toFixed(1)) }),
+        })
+          .then(r => (r.ok ? r.json() : null))
+          .then(d => {
+            if (d && Array.isArray(d.snapshots)) {
+              snapshots = d.snapshots;
+              renderPnlStrip(currentPnlStats.costTotal, currentPnlStats.trackedCurrent, totalTmn, currentPnlStats.usdtAvg);
+              renderPortfolioChart();
+            }
+          })
+          .catch(() => {});
+      }
+
+      function renderPortfolioChart() {
+        const wrap = document.getElementById("port-chart-wrap");
+        const body = document.getElementById("port-chart-body");
+        document.getElementById("pchart-tmn-btn").classList.toggle("active", portChartMode === "tmn");
+        document.getElementById("pchart-usdt-btn").classList.toggle("active", portChartMode === "usdt");
+        if (!snapshots || snapshots.length === 0) {
+          wrap.style.display = "none";
+          return;
+        }
+        wrap.style.display = "block";
+        const key = portChartMode === "usdt" ? "total_usdt" : "total_tmn";
+        if (snapshots.length === 1) {
+          const s = snapshots[0];
+          const v = portChartMode === "usdt" ? `${toFaDigits(Number(s.total_usdt || 0).toFixed(1))} USDT` : `${fmtInt(s.total_tmn)} تومان`;
+          body.innerHTML = `<div style="font-size:12.5px; color:var(--quiet); padding:8px 0;">نقطهٔ شروع امروز (<bdi dir="ltr" class="num">${toFaDigits(s.date.slice(5))}</bdi>): <strong style="color:var(--text);"><bdi dir="ltr" class="num">${v}</bdi></strong> — از فردا نمودار خطی روند رسم میشه.</div>`;
+          return;
+        }
+        const vals = snapshots.map(s => Number(s[key] || 0));
+        const minV = Math.min(...vals);
+        const maxV = Math.max(...vals);
+        const pad = (maxV - minV) * 0.14 || (maxV * 0.02) || 1;
+        const lo = minV - pad;
+        const hi = maxV + pad;
+        const w = 320, h = 95;
+        const coords = snapshots.map((s, i) => {
+          const x = (i / Math.max(1, snapshots.length - 1)) * w;
+          const y = h - ((Number(s[key] || 0) - lo) / (hi - lo)) * h;
+          return [x, y];
+        });
+        const linePath = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
+        const areaPath = `${linePath} L${w},${h} L0,${h} Z`;
+        const firstVal = vals[0];
+        const lastVal = vals[vals.length - 1];
+        const chg = firstVal > 0 ? ((lastVal - firstVal) / firstVal) * 100 : 0;
+        const unit = portChartMode === "usdt" ? "USDT" : "تومان";
+        const fmtV = (v) => portChartMode === "usdt" ? toFaDigits(Number(v).toFixed(1)) : fmtInt(v);
+        body.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--quiet); margin-bottom:6px;">
+            <span>کف: <bdi dir="ltr" class="num">${fmtV(minV)}</bdi> · سقف: <bdi dir="ltr" class="num">${fmtV(maxV)}</bdi> ${unit}</span>
+            <span class="badge ${badgeClass(chg)}">${fmtPct(chg)}</span>
+          </div>
+          <svg class="port-chart-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+            <path d="${areaPath}" fill="var(--chart-fill)"></path>
+            <path d="${linePath}" fill="none" stroke="var(--chart-line)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></path>
+            <circle cx="${coords[coords.length - 1][0]}" cy="${coords[coords.length - 1][1]}" r="3.6" fill="var(--chart-line)"></circle>
+          </svg>
+          <div class="chart-axis" style="margin-top:4px;">
+            <span>${toFaDigits(snapshots[0].date.slice(5))}</span>
+            <span>${toFaDigits(snapshots[snapshots.length - 1].date.slice(5))}</span>
+          </div>
+        `;
+      }
+
+      document.getElementById("pchart-tmn-btn").addEventListener("click", () => { portChartMode = "tmn"; renderPortfolioChart(); });
+      document.getElementById("pchart-usdt-btn").addEventListener("click", () => { portChartMode = "usdt"; renderPortfolioChart(); });
+
+      let currentPnlStats = { costTotal: 0, trackedCurrent: 0, usdtAvg: 0 };
+
+      function renderPnlStrip(costTotal, trackedCurrent, totalTmn, usdtAvg) {
+        const strip = document.getElementById("pnl-strip");
+        const pills = [];
+
+        if (costTotal > 0) {
+          const diff = trackedCurrent - costTotal;
+          const pct = (diff / costTotal) * 100;
+          const cls = badgeClass(diff);
+          const sign = diff > 0 ? "+" : "";
+          const usdtDiff = usdtAvg > 0 ? (diff / usdtAvg) : 0;
+          const usdtPart = usdtAvg > 0 ? ` (<bdi dir="ltr" class="num">${sign}${toFaDigits(usdtDiff.toFixed(1))}</bdi> <bdi dir="ltr" class="en">USDT</bdi>)` : "";
+          pills.push(`
+            <div class="pnl-pill">
+              <span>سود/زیان کل:</span>
+              <span class="badge ${cls}">${fmtPct(pct)}</span>
+              <span class="${diff >= 0 ? "hold-pnl-up" : "hold-pnl-down"}"><bdi dir="ltr" class="num">${sign}${fmtInt(diff)}</bdi> تومان${usdtPart}</span>
+            </div>
+          `);
+        }
+
+        if (snapshots.length >= 2 && totalTmn > 0) {
+          const prev = snapshots[snapshots.length - 2];
+          if (prev && prev.total_tmn > 0) {
+            const diff = totalTmn - prev.total_tmn;
+            const pct = (diff / prev.total_tmn) * 100;
+            const cls = badgeClass(diff);
+            const sign = diff > 0 ? "+" : "";
+            pills.push(`
+              <div class="pnl-pill">
+                <span>نسبت به ثبت قبلی (<bdi dir="ltr" class="num">${toFaDigits(prev.date.slice(5))}</bdi>):</span>
+                <span class="badge ${cls}">${fmtPct(pct)}</span>
+                <span><bdi dir="ltr" class="num">${sign}${fmtInt(diff)}</bdi> تومان</span>
+              </div>
+            `);
+          }
+        }
+
+        if (pills.length) {
+          strip.innerHTML = pills.join("");
+          strip.style.display = "flex";
+        } else {
+          strip.style.display = "none";
+        }
+      }
+
+      function updatePortfolioTotals() {
+        let total = 0;
+        let costTotal = 0;
+        let trackedCurrent = 0;
+        const groupTotals = { usdt: 0, usd: 0, funds: 0, bars: 0, gold: 0 };
+
+        HOLDINGS.forEach(h => {
+          const inp = document.getElementById(h.key);
+          const avgInp = document.getElementById(h.avgKey);
+          const amt = inp ? parseNum(inp.value) : NaN;
+          const avgBuy = avgInp ? parseNum(avgInp.value) : NaN;
+          const unitPrice = getPriceById(h.id);
+          const valEl = document.getElementById("val-" + h.id);
+          if (Number.isFinite(amt) && amt > 0 && unitPrice > 0) {
+            const v = amt * unitPrice;
+            total += v;
+            groupTotals[h.group] = (groupTotals[h.group] || 0) + v;
+            let html = `<span><bdi dir="ltr" class="num">${fmtInt(v)}</bdi> تومان</span>`;
+            if (Number.isFinite(avgBuy) && avgBuy > 0) {
+              const cost = amt * avgBuy;
+              const diff = v - cost;
+              const pct = (diff / cost) * 100;
+              costTotal += cost;
+              trackedCurrent += v;
+              const sign = diff > 0 ? "+" : "";
+              const pCls = diff >= 0 ? "hold-pnl-up" : "hold-pnl-down";
+              html += `<span class="${pCls}"><bdi dir="ltr" class="num">${sign}${fmtInt(diff)}</bdi> (<bdi dir="ltr" class="num">${fmtPct(pct)}</bdi>)</span>`;
+            }
+            if (valEl) valEl.innerHTML = html;
+          } else {
+            if (valEl) valEl.textContent = "";
+          }
+        });
+
+        document.getElementById("port-total-tmn").textContent = fmtInt(total);
+        const usdtAvg = currentData ? (currentData.usdt_avg || 0) : 0;
+        const eq = usdtAvg > 0 ? (total / usdtAvg) : 0;
+        document.getElementById("port-total-usdt").textContent = eq > 0 ? toFaDigits(eq.toLocaleString("en-US", { maximumFractionDigits: 1 })) : "۰";
+
+        currentPnlStats = { costTotal, trackedCurrent, usdtAvg };
+        renderPnlStrip(costTotal, trackedCurrent, total, usdtAvg);
+        renderPortfolioChart();
+        renderDonut(groupTotals, total);
+        if (total > 0) saveSnapshotIfNeeded(total, eq);
+      }
+
+      function renderCompare() {
+        const box = document.getElementById("cmp-list");
+        document.getElementById("cmp-7-btn").classList.toggle("active", compareRange === 7);
+        document.getElementById("cmp-30-btn").classList.toggle("active", compareRange === 30);
+        if (!compareData || !compareData.length) {
+          box.innerHTML = `<div class="empty-msg">داده ای موجود نیست</div>`;
+          return;
+        }
+        const key = compareRange === 7 ? "chg_7d" : "chg_30d";
+        const sorted = [...compareData].sort((a, b) => Number(b[key] || 0) - Number(a[key] || 0));
+        const maxAbs = Math.max(1, ...sorted.map(x => Math.abs(Number(x[key] || 0))));
+        box.innerHTML = "";
+        sorted.forEach(item => {
+          const val = Number(item[key] || 0);
+          const pctW = Math.max(4, (Math.abs(val) / maxAbs) * 100);
+          const cls = badgeClass(val);
+          const row = document.createElement("div");
+          row.className = "cmp-row";
+          row.innerHTML = `
+            <span class="cmp-name">${item.name}</span>
+            <div class="cmp-track"><div class="cmp-fill ${cls}" style="width:${pctW.toFixed(1)}%;"></div></div>
+            <span class="cmp-val badge ${cls}">${fmtPct(val)}</span>
+          `;
+          box.appendChild(row);
+        });
+      }
+
+      function loadCompare() {
+        fetch("api/compare")
+          .then(r => (r.ok ? r.json() : null))
+          .then(d => {
+            if (d && Array.isArray(d.items)) {
+              compareData = d.items;
+              renderCompare();
+            }
+          })
+          .catch(() => {
+            document.getElementById("cmp-list").innerHTML = `<div class="empty-msg">خطا در گرفتن مقایسه بازدهی</div>`;
+          });
+      }
+
+      document.getElementById("cmp-7-btn").addEventListener("click", () => { compareRange = 7; renderCompare(); });
+      document.getElementById("cmp-30-btn").addEventListener("click", () => { compareRange = 30; renderCompare(); });
+
+      function renderTargetAlerts(list) {
+        const box = document.getElementById("alert-list");
+        box.innerHTML = "";
+        if (!list || !list.length) {
+          box.innerHTML = `<div class="empty-msg" style="padding:4px 0;">هنوز آلارم هدف ثبت نکردی.</div>`;
+          return;
+        }
+        list.forEach(a => {
+          const item = document.createElement("div");
+          item.className = "alert-item";
+          const dirText = a.direction === "above" ? "≥" : "≤";
+          const statusBadge = a.triggered
+            ? `<span class="badge up">رسید</span>`
+            : `<span class="badge flat">فعال</span>`;
+          item.innerHTML = `
+            <div>
+              <strong>${a.name}</strong>
+              <span style="color:var(--quiet); margin-right:6px;">
+                <bdi dir="ltr" class="num">${dirText} ${fmtInt(a.target_price)}</bdi> تومان
+              </span>
+              <span style="margin-right:6px;">${statusBadge}</span>
+            </div>
+            <button type="button" class="alert-del" data-id="${a.id}">حذف</button>
+          `;
+          item.querySelector(".alert-del").addEventListener("click", () => {
+            fetch(`api/target-alerts/${encodeURIComponent(a.id)}`, { method: "DELETE" })
+              .then(r => (r.ok ? r.json() : null))
+              .then(d => { if (d && Array.isArray(d.alerts)) renderTargetAlerts(d.alerts); });
+          });
+          box.appendChild(item);
+        });
+      }
+
+      document.getElementById("alert-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const asset_id = document.getElementById("alert-asset").value;
+        const direction = document.getElementById("alert-dir").value;
+        const priceVal = parseNum(document.getElementById("alert-price").value);
+        const msg = document.getElementById("alert-msg");
+        if (!Number.isFinite(priceVal) || priceVal <= 0) {
+          msg.textContent = "یک قیمت معتبر به تومان وارد کن.";
+          return;
+        }
+        msg.textContent = "در حال ثبت...";
+        fetch("api/target-alerts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ asset_id, direction, target_price: priceVal }),
+        })
+          .then(r => (r.ok ? r.json() : null))
+          .then(d => {
+            if (d && Array.isArray(d.alerts)) {
+              renderTargetAlerts(d.alerts);
+              document.getElementById("alert-price").value = "";
+              msg.textContent = "ثبت شد! هر نیم ساعت بررسی میشه و بهت خبر میدم.";
+            } else {
+              msg.textContent = "خطا در ثبت آلارم.";
+            }
+          })
+          .catch(() => { msg.textContent = "خطا در ارتباط."; });
+      });
+
+      function getActiveRate() {
+        if (!currentData) return null;
+        if (selectedRateId === "avg") return { label: "میانگین", price: currentData.usdt_avg };
+        const found = (currentData.usdt || []).find(x => x.id === selectedRateId);
+        if (found) return { label: found.name, price: found.price };
+        return { label: "میانگین", price: currentData.usdt_avg };
+      }
+
+      function syncCalc() {
+        const r = getActiveRate();
+        const label = document.getElementById("calc-rate-label");
+        const inUsdt = document.getElementById("in-usdt");
+        const inTmn = document.getElementById("in-tmn");
+        if (!r || !r.price) {
+          label.textContent = "نرخ آماده نیست";
+          return;
+        }
+        label.innerHTML = `بر اساس ${r.label}: <bdi dir="ltr" class="num">${fmtInt(r.price)}</bdi> تومان`;
+        if (activeInput === "usdt") {
+          const u = parseNum(inUsdt.value);
+          inTmn.value = Number.isFinite(u) && u >= 0 ? fmtInt(u * r.price) : "";
+        } else {
+          const t = parseNum(inTmn.value);
+          inUsdt.value = Number.isFinite(t) && t >= 0 ? toFaDigits((t / r.price).toFixed(2).replace(/\.00$/, "")) : "";
+        }
+      }
+
+      function renderChips() {
+        const box = document.getElementById("calc-chips");
+        box.innerHTML = "";
+        const options = [{ id: "avg", label: "میانگین" }];
+        (currentData?.usdt || []).forEach(x => options.push({ id: x.id, label: x.name }));
+        options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip" + (selectedRateId === opt.id ? " active" : "");
+          btn.textContent = opt.label;
+          btn.addEventListener("click", () => {
+            selectedRateId = opt.id;
+            localStorage.setItem("calc_rate_id", selectedRateId);
+            renderChips();
+            syncCalc();
+          });
+          box.appendChild(btn);
+        });
+      }
+
+      function drawChart() {
+        const box = document.getElementById("chart-box");
+        const statsEl = document.getElementById("chart-stats");
+        document.getElementById("range-7").classList.toggle("active", activeChart.range === 7);
+        document.getElementById("range-30").classList.toggle("active", activeChart.range === 30);
+
+        if (!activeChart.data || !activeChart.data.points || activeChart.data.points.length < 2) {
+          box.innerHTML = `<div class="empty-msg" style="text-align:center; padding-top:60px;">داده ای موجود نیست</div>`;
+          statsEl.innerHTML = "";
+          return;
+        }
+        const pts = activeChart.data.points.slice(-activeChart.range);
+        const vals = pts.map(p => p.c);
+        const minV = Math.min(...vals);
+        const maxV = Math.max(...vals);
+        const pad = (maxV - minV) * 0.12 || 1;
+        const lo = minV - pad;
+        const hi = maxV + pad;
+        const w = 320, h = 120;
+
+        const coords = pts.map((p, i) => {
+          const x = (i / Math.max(1, pts.length - 1)) * w;
+          const y = h - ((p.c - lo) / (hi - lo)) * h;
+          return [x, y];
+        });
+        const linePath = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
+        const areaPath = `${linePath} L${w},${h} L0,${h} Z`;
+
+        const chg = activeChart.range === 7 ? activeChart.data.chg_7d : activeChart.data.chg_30d;
+        const last = pts[pts.length - 1];
+        const first = pts[0];
+
+        statsEl.innerHTML = `
+          <span>کف: <bdi dir="ltr" class="num">${fmtPrice(minV, activeChart.currency)}</bdi> · سقف: <bdi dir="ltr" class="num">${fmtPrice(maxV, activeChart.currency)}</bdi></span>
+          <span class="badge ${badgeClass(chg)}">${fmtPct(chg)}</span>
+        `;
+
+        box.innerHTML = `
+          <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+            <path d="${areaPath}" fill="var(--chart-fill)"></path>
+            <path d="${linePath}" fill="none" stroke="var(--chart-line)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></path>
+            <circle cx="${coords[coords.length - 1][0]}" cy="${coords[coords.length - 1][1]}" r="3.6" fill="var(--chart-line)"></circle>
+          </svg>
+          <div class="chart-axis">
+            <span>${toFaDigits(first.d)}</span>
+            <span>${toFaDigits(last.d)}</span>
+          </div>
+        `;
+      }
+
+      async function openChart(symbol, name, currency) {
+        activeChart = { symbol, name, currency: currency || "IRT", range: activeChart.range || 7, data: histMemCache[symbol] || null };
+        document.getElementById("chart-title").textContent = `روند ${name}`;
+        document.getElementById("chart-sheet").classList.add("open");
+
+        if (histMemCache[symbol]) {
+          drawChart();
+          return;
+        }
+        document.getElementById("chart-stats").innerHTML = "";
+        document.getElementById("chart-box").innerHTML = `<div class="empty-msg" style="text-align:center; padding-top:60px;">در حال گرفتن تاریخچه...</div>`;
+        try {
+          const res = await fetch(`api/history/${encodeURIComponent(symbol)}`);
+          if (res.ok) {
+            const d = await res.json();
+            histMemCache[symbol] = d;
+            if (activeChart.symbol === symbol) {
+              activeChart.data = d;
+              drawChart();
+            }
+          } else {
+            document.getElementById("chart-box").innerHTML = `<div class="empty-msg" style="text-align:center; padding-top:60px;">خطا در گرفتن تاریخچه</div>`;
+          }
+        } catch (e) {
+          document.getElementById("chart-box").innerHTML = `<div class="empty-msg" style="text-align:center; padding-top:60px;">خطا در ارتباط</div>`;
+        }
+      }
+
+      document.getElementById("chart-close").addEventListener("click", () => {
+        document.getElementById("chart-sheet").classList.remove("open");
+      });
+      document.getElementById("chart-sheet").addEventListener("click", (e) => {
+        if (e.target.id === "chart-sheet") document.getElementById("chart-sheet").classList.remove("open");
+      });
+      document.getElementById("range-7").addEventListener("click", () => { activeChart.range = 7; drawChart(); });
+      document.getElementById("range-30").addEventListener("click", () => { activeChart.range = 30; drawChart(); });
+      document.getElementById("usdt-chart-btn").addEventListener("click", () => openChart("USDT_IRR", "تتر (USDT)", "IRT"));
+
+      function renderImpliedUsd(list, usdPrice) {
+        const grid = document.getElementById("imp-grid");
+        const meta = document.getElementById("imp-meta");
+        grid.innerHTML = "";
+        if (!list || !list.length) {
+          grid.innerHTML = `<div class="empty-msg">داده ای موجود نیست</div>`;
+          return;
+        }
+        if (usdPrice) {
+          meta.innerHTML = `دلار آزاد فعلی: <bdi dir="ltr" class="num">${fmtInt(usdPrice)}</bdi> تومان`;
+        }
+        list.forEach(item => {
+          const d = Number(item.diff_vs_usd_pct || 0);
+          // Lower implied USD than free-market USD is cheaper (green); higher is pricier (red)
+          const cls = d < -0.15 ? "up" : (d > 0.15 ? "down" : "flat");
+          const tile = document.createElement("div");
+          tile.className = "imp-tile";
+          tile.innerHTML = `
+            <div class="imp-name">${item.name}</div>
+            <div class="imp-price"><bdi dir="ltr" class="num">${fmtInt(item.implied_usd)}</bdi> <span style="font-size:11px; color:var(--quiet); font-weight:500;">تومان</span></div>
+            <div class="imp-sub">
+              <span class="badge ${cls}">${fmtPct(d)}</span>
+              <span>نسبت به دلار آزاد</span>
+            </div>
+          `;
+          grid.appendChild(tile);
+        });
+      }
+
+      // ---- Breakeven Calculator ----
+      function syncBreakevenFromAsset() {
+        const id = document.getElementById("be-asset").value;
+        const p = getPriceById(id);
+        if (p > 0) {
+          document.getElementById("be-buy-price").value = fmtInt(p);
+        }
+        calcBreakeven();
+      }
+
+      function calcBreakeven() {
+        const id = document.getElementById("be-asset").value;
+        const buyPrice = parseNum(document.getElementById("be-buy-price").value);
+        const buyFeePct = parseNum(document.getElementById("be-buy-fee").value) || 0;
+        const sellFeePct = parseNum(document.getElementById("be-sell-fee").value) || 0;
+        const outPrice = document.getElementById("be-price-out");
+        const outPct = document.getElementById("be-pct-out");
+        const outLive = document.getElementById("be-live-out");
+
+        if (!Number.isFinite(buyPrice) || buyPrice <= 0 || sellFeePct >= 99) {
+          outPrice.textContent = "—";
+          outPct.textContent = "—";
+          outLive.textContent = "—";
+          return;
+        }
+        const totalCostPerUnit = buyPrice * (1 + buyFeePct / 100);
+        const bePrice = totalCostPerUnit / (1 - sellFeePct / 100);
+        const needPct = ((bePrice - buyPrice) / buyPrice) * 100;
+
+        outPrice.textContent = fmtInt(bePrice);
+        outPct.innerHTML = `<span class="badge ${needPct > 0.05 ? "down" : "flat"}">${fmtPct(needPct)}</span>`;
+
+        const live = getPriceById(id);
+        if (live > 0) {
+          const netReceive = live * (1 - sellFeePct / 100);
+          const netDiff = netReceive - totalCostPerUnit;
+          const netPct = (netDiff / totalCostPerUnit) * 100;
+          const cls = badgeClass(netDiff);
+          outLive.innerHTML = `<span class="badge ${cls}">${fmtPct(netPct)}</span> <span style="font-size:12px; color:var(--quiet);">(${netDiff >= 0 ? "+" : ""}${fmtInt(netDiff)})</span>`;
+        } else {
+          outLive.textContent = "—";
+        }
+      }
+
+      document.getElementById("be-asset").addEventListener("change", syncBreakevenFromAsset);
+      ["be-buy-price", "be-buy-fee", "be-sell-fee"].forEach(id => {
+        document.getElementById(id).addEventListener("input", calcBreakeven);
+      });
+      document.querySelectorAll("#be-presets .chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          document.getElementById("be-buy-fee").value = chip.getAttribute("data-buy");
+          document.getElementById("be-sell-fee").value = chip.getAttribute("data-sell");
+          calcBreakeven();
+        });
+      });
+
+      // ---- DCA / Trade Log ----
+      function renderTrades() {
+        const sumBox = document.getElementById("dca-summary");
+        const listBox = document.getElementById("dca-trades");
+        sumBox.innerHTML = "";
+        listBox.innerHTML = "";
+
+        if (!trades || !trades.length) {
+          sumBox.innerHTML = `<div class="empty-msg" style="padding:2px 0;">هنوز خریدی ثبت نکردی؛ هر خریدی ثبت کنی میانگین موزونش خودکار حساب میشه.</div>`;
+          return;
+        }
+
+        // Group by asset_id for weighted average
+        const groups = {};
+        trades.forEach(t => {
+          if (!groups[t.asset_id]) {
+            groups[t.asset_id] = { asset_id: t.asset_id, name: t.name, qty: 0, cost: 0, count: 0 };
+          }
+          const g = groups[t.asset_id];
+          const qty = Number(t.qty || 0);
+          const p = Number(t.unit_price || 0);
+          const fee = Number(t.fee_pct || 0);
+          g.qty += qty;
+          g.cost += qty * p * (1 + fee / 100);
+          g.count += 1;
+        });
+
+        Object.values(groups).forEach(g => {
+          if (g.qty <= 0) return;
+          const avg = g.cost / g.qty;
+          const live = getPriceById(g.asset_id);
+          let pnlHtml = "";
+          if (live > 0) {
+            const curVal = g.qty * live;
+            const diff = curVal - g.cost;
+            const pct = (diff / g.cost) * 100;
+            pnlHtml = `<span class="badge ${badgeClass(diff)}">${fmtPct(pct)}</span> <span style="font-size:11.5px; color:var(--quiet);">${diff >= 0 ? "+" : ""}${fmtInt(diff)} تومان</span>`;
+          }
+          const row = document.createElement("div");
+          row.className = "dca-sum-card";
+          const holdDef = HOLDINGS.find(h => h.id === g.asset_id);
+          row.innerHTML = `
+            <div class="dca-sum-info">
+              <div><strong>${g.name}</strong> · مجموع <bdi dir="ltr" class="num">${toFaDigits(g.qty.toFixed(g.qty % 1 ? 3 : 0))}</bdi> واحد (${toFaDigits(g.count)} خرید)</div>
+              <div style="color:var(--quiet);">میانگین خرید موزون: <strong style="color:var(--text);"><bdi dir="ltr" class="num">${fmtInt(avg)}</bdi></strong> تومان ${pnlHtml}</div>
+            </div>
+            ${holdDef ? `<button type="button" class="apply-btn">اعمال در سبد بالا</button>` : ""}
+          `;
+          if (holdDef) {
+            row.querySelector(".apply-btn").addEventListener("click", () => {
+              const qtyStr = String(Number(g.qty.toFixed(4)));
+              const avgStr = String(Math.round(avg));
+              localStorage.setItem(holdDef.key, qtyStr);
+              localStorage.setItem(holdDef.avgKey, avgStr);
+              const qEl = document.getElementById(holdDef.key);
+              const aEl = document.getElementById(holdDef.avgKey);
+              if (qEl) qEl.value = qtyStr;
+              if (aEl) aEl.value = avgStr;
+              showAvgInputs = true;
+              sessionStorage.setItem("show_avg_inputs", "1");
+              applyAvgToggle();
+              updatePortfolioTotals();
+              document.getElementById("dca-msg").textContent = `${g.name} در سبد دارایی بالا اعمال شد!`;
+            });
+          }
+          sumBox.appendChild(row);
+        });
+
+        // Recent trades list (latest 15)
+        trades.slice(0, 15).forEach(t => {
+          const r = document.createElement("div");
+          r.className = "dca-trade-row";
+          const feeTxt = Number(t.fee_pct || 0) > 0 ? ` · کارمزد ${toFaDigits(t.fee_pct)}%` : "";
+          r.innerHTML = `
+            <div>
+              <strong>${t.name}</strong>
+              <span style="color:var(--quiet); margin-right:6px;">
+                <bdi dir="ltr" class="num">${toFaDigits(t.qty)}</bdi> × <bdi dir="ltr" class="num">${fmtInt(t.unit_price)}</bdi>${feeTxt}
+              </span>
+              <span class="tap-hint" style="margin-right:6px;"><bdi dir="ltr" class="num">${toFaDigits((t.date || "").slice(5))}</bdi></span>
+            </div>
+            <button type="button" class="alert-del" data-tid="${t.id}">حذف</button>
+          `;
+          r.querySelector(".alert-del").addEventListener("click", () => {
+            fetch(`api/trades/${encodeURIComponent(t.id)}`, { method: "DELETE" })
+              .then(res => (res.ok ? res.json() : null))
+              .then(d => { if (d && Array.isArray(d.trades)) { trades = d.trades; renderTrades(); } });
+          });
+          listBox.appendChild(r);
+        });
+      }
+
+      document.getElementById("dca-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const asset_id = document.getElementById("dca-asset").value;
+        const qty = parseNum(document.getElementById("dca-qty").value);
+        const unit_price = parseNum(document.getElementById("dca-price").value);
+        const fee_pct = parseNum(document.getElementById("dca-fee").value) || 0;
+        const msg = document.getElementById("dca-msg");
+        if (!Number.isFinite(qty) || qty <= 0 || !Number.isFinite(unit_price) || unit_price <= 0) {
+          msg.textContent = "تعداد و قیمت خرید معتبر وارد کن.";
+          return;
+        }
+        msg.textContent = "در حال ثبت خرید...";
+        fetch("api/trades", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ asset_id, qty, unit_price, fee_pct }),
+        })
+          .then(res => (res.ok ? res.json() : null))
+          .then(d => {
+            if (d && Array.isArray(d.trades)) {
+              trades = d.trades;
+              document.getElementById("dca-qty").value = "";
+              document.getElementById("dca-price").value = "";
+              msg.textContent = "خرید ثبت شد و میانگین خریدت بروز شد!";
+              renderTrades();
+            } else {
+              msg.textContent = "خطا در ثبت خرید.";
+            }
+          })
+          .catch(() => { msg.textContent = "خطا در ارتباط."; });
+      });
+
+      function render(data) {
+        if (!data) return;
+        currentData = data;
+        if (Array.isArray(data.snapshots)) snapshots = data.snapshots;
+        if (Array.isArray(data.trades)) trades = data.trades;
+
+        // FX & Global
+        const fxGrid = document.getElementById("fx-grid");
+        fxGrid.innerHTML = "";
+        (data.fx_global || []).forEach(item => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "fx-tile";
+          const unitLabel = item.currency === "USD" ? "دلار" : "تومان";
+          btn.innerHTML = `
+            <div class="fx-tile-top">
+              <span>${item.name}</span>
+              <span class="badge ${badgeClass(item.change_pct)}">${fmtPct(item.change_pct)}</span>
+            </div>
+            <div class="fx-tile-price">
+              <bdi dir="ltr" class="num">${fmtPrice(item.price, item.currency)}</bdi>
+              <span class="fx-tile-unit">${item.currency === "USD" ? "" : unitLabel}</span>
+            </div>
+          `;
+          btn.addEventListener("click", () => openChart(item.symbol, item.name, item.currency));
+          fxGrid.appendChild(btn);
+        });
+
+        // USDT summary, arbitrage strip & pills
+        document.getElementById("usdt-avg").textContent = fmtInt(data.usdt_avg);
+        const pills = document.getElementById("usdt-pills");
+        pills.innerHTML = "";
+        if (data.usdt_usd_diff !== null && data.usdt_usd_diff !== undefined) {
+          const p2 = document.createElement("span");
+          p2.className = "meta-pill";
+          const sign = data.usdt_usd_diff > 0 ? "+" : "";
+          const label = data.usdt_usd_diff >= 0 ? "بالاتر از دلار" : "پایین تر از دلار";
+          p2.innerHTML = `تتر ${label}: <bdi dir="ltr" class="num">${sign}${fmtInt(data.usdt_usd_diff)}</bdi> (<bdi dir="ltr" class="num">${fmtPct(data.usdt_usd_diff_pct)}</bdi>)`;
+          pills.appendChild(p2);
+        }
+        const arbStrip = document.getElementById("arb-strip");
+        if (data.best_buy_ex && data.best_sell_ex && (data.usdt || []).length > 1) {
+          arbStrip.style.display = "grid";
+          arbStrip.innerHTML = `
+            <div class="arb-cell">
+              <span class="arb-label">بهترین برای خرید</span>
+              <span class="arb-val" style="color:var(--up);">${data.best_buy_ex} · <bdi dir="ltr" class="num">${fmtInt(data.usdt_min)}</bdi></span>
+            </div>
+            <div class="arb-cell">
+              <span class="arb-label">بهترین برای فروش</span>
+              <span class="arb-val" style="color:var(--down);">${data.best_sell_ex} · <bdi dir="ltr" class="num">${fmtInt(data.usdt_max)}</bdi></span>
+            </div>
+            <div class="arb-cell">
+              <span class="arb-label">اختلاف (آربیتراژ)</span>
+              <span class="arb-val"><bdi dir="ltr" class="num">${fmtInt(data.usdt_spread)}</bdi> تومان (${fmtPct(data.usdt_spread_pct || 0)})</span>
+            </div>
+          `;
+        } else {
+          arbStrip.style.display = "none";
+        }
+
+        // USDT list
+        const usdtList = document.getElementById("usdt-list");
+        usdtList.innerHTML = "";
+        (data.usdt || []).forEach(item => {
+          const row = document.createElement("div");
+          row.className = "row";
+          const isMin = data.usdt.length > 1 && item.price === data.usdt_min && data.usdt_spread > 0;
+          const isMax = data.usdt.length > 1 && item.price === data.usdt_max && data.usdt_spread > 0;
+          let extraTag = "";
+          if (isMin) extraTag = `<span class="tag-min">ارزان ترین</span>`;
+          else if (isMax) extraTag = `<span class="tag-max">گران ترین</span>`;
+          const rangeText = (item.low != null && item.high != null)
+            ? `کف <bdi dir="ltr" class="num">${fmtInt(item.low)}</bdi> · سقف <bdi dir="ltr" class="num">${fmtInt(item.high)}</bdi>`
+            : `<bdi dir="ltr" class="en">${item.en}</bdi>`;
+          const stale = item.stale ? `<span class="stale-tag">کش قدیمی</span>` : "";
+
+          row.innerHTML = `
+            <div class="row-main">
+              <div class="row-title"><span>${item.name}</span>${extraTag}${stale}</div>
+              <div class="row-sub">${rangeText}</div>
+            </div>
+            <div class="row-right">
+              <div class="row-price"><bdi dir="ltr" class="num">${fmtInt(item.price)}</bdi></div>
+              <span class="badge ${badgeClass(item.change_pct)}">${fmtPct(item.change_pct)}</span>
+            </div>
+          `;
+          usdtList.appendChild(row);
+        });
+
+        // Gold & Coin list
+        const gcList = document.getElementById("gc-list");
+        gcList.innerHTML = "";
+        const times = [];
+        (data.gold_coins || []).forEach(item => {
+          if (item.time) times.push(item.time);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "row tappable";
+          const parts = [];
+          if (item.unit) parts.push(item.unit);
+          if (item.bubble != null) {
+            const pctStr = item.bubble_pct != null ? ` (<bdi dir="ltr" class="num">${toFaDigits((item.bubble_pct > 0 ? "+" : "") + item.bubble_pct + "%")}</bdi>)` : "";
+            parts.push(`حباب <bdi dir="ltr" class="num">${fmtInt(item.bubble)}</bdi>${pctStr}`);
+          }
+          if (item.stale) parts.push(`<span class="stale-tag">قدیمی</span>`);
+          btn.innerHTML = `
+            <div class="row-main">
+              <div class="row-title"><span>${item.name}</span><span class="tap-hint">نمودار</span></div>
+              <div class="row-sub">${parts.join(" · ")}</div>
+            </div>
+            <div class="row-right">
+              <div class="row-price"><bdi dir="ltr" class="num">${fmtInt(item.price)}</bdi></div>
+              <span class="badge ${badgeClass(item.change_pct)}">${fmtPct(item.change_pct)}</span>
+            </div>
+          `;
+          btn.addEventListener("click", () => openChart(item.symbol, item.name, "IRT"));
+          gcList.appendChild(btn);
+        });
+        if (times.length) {
+          document.getElementById("gc-time").innerHTML = `ساعت ثبت <bdi dir="ltr" class="num">${toFaDigits(times[0])}</bdi>`;
+        }
+
+        // Gold Funds with NAV & bubble % (negative bubble = green discount)
+        const gfGrid = document.getElementById("gf-grid");
+        gfGrid.innerHTML = "";
+        const gfTimes = [];
+        (data.gold_funds || []).forEach(item => {
+          if (item.time) gfTimes.push(item.time);
+          const tile = document.createElement("div");
+          tile.className = "fx-tile";
+          tile.style.cursor = "default";
+          let navHtml = "";
+          if (item.nav) {
+            const b = Number(item.bubble_pct || 0);
+            const bCls = b < -0.05 ? "up" : (b > 0.05 ? "down" : "flat");
+            const bLabel = b < -0.05 ? "تخفیف" : (b > 0.05 ? "حباب" : "تعادل");
+            navHtml = `
+              <div class="fund-nav-line">
+                <span><bdi dir="ltr" class="en">NAV</bdi>: <bdi dir="ltr" class="num">${fmtInt(item.nav)}</bdi></span>
+                <span class="badge ${bCls}">${bLabel} ${fmtPct(b)}</span>
+              </div>
+            `;
+          }
+          let chgHtml = "";
+          if (item.change_pct !== null && item.change_pct !== undefined) {
+            const c = Number(item.change_pct);
+            const cCls = c > 0.05 ? "up" : (c < -0.05 ? "down" : "flat");
+            chgHtml = `<span class="badge ${cCls}">${fmtPct(c)}</span>`;
+          }
+          tile.innerHTML = `
+            <div class="fx-tile-top">
+              <span>${item.name}</span>
+              ${item.time ? `<span class="tap-hint"><bdi dir="ltr" class="num">${toFaDigits(item.time)}</bdi></span>` : ""}
+            </div>
+            <div class="fx-tile-price" style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+              <span><bdi dir="ltr" class="num">${fmtInt(item.price)}</bdi> <span class="fx-tile-unit">تومان</span></span>
+              ${chgHtml}
+            </div>
+            ${navHtml}
+          `;
+          gfGrid.appendChild(tile);
+        });
+        if (gfTimes.length) {
+          document.getElementById("gf-time").innerHTML = `ساعت <bdi dir="ltr" class="num">${toFaDigits(gfTimes[0])}</bdi> · منفی = تخفیف نسبت به <bdi dir="ltr" class="en">NAV</bdi>`;
+        }
+
+        // Gold Bars
+        const gbGrid = document.getElementById("gb-grid");
+        gbGrid.innerHTML = "";
+        const gbTimes = [];
+        (data.gold_bars || []).forEach(item => {
+          if (item.time) gbTimes.push(item.time);
+          const tile = document.createElement("div");
+          tile.className = "fx-tile";
+          tile.style.cursor = "default";
+          let chgHtml = "";
+          if (item.change_pct !== null && item.change_pct !== undefined) {
+            const c = Number(item.change_pct);
+            const cCls = c > 0.05 ? "up" : (c < -0.05 ? "down" : "flat");
+            const refLabel = item.change_ref_date ? `نسبت به ${toFaDigits(item.change_ref_date.slice(5))}` : "تغییر روزانه";
+            chgHtml = `
+              <div class="fund-nav-line">
+                <span>${refLabel}</span>
+                <span class="badge ${cCls}">${fmtPct(c)}</span>
+              </div>
+            `;
+          }
+          tile.innerHTML = `
+            <div class="fx-tile-top">
+              <span>${item.name}</span>
+              ${item.time ? `<span class="tap-hint"><bdi dir="ltr" class="num">${toFaDigits(item.time)}</bdi></span>` : ""}
+            </div>
+            <div class="fx-tile-price">
+              <bdi dir="ltr" class="num">${fmtInt(item.price)}</bdi>
+              <span class="fx-tile-unit">تومان</span>
+            </div>
+            ${chgHtml}
+            <div class="tap-hint" style="margin-top:4px;"><bdi dir="ltr" class="en">${item.source}</bdi> · ${item.unit}</div>
+          `;
+          gbGrid.appendChild(tile);
+        });
+        if (gbTimes.length) {
+          document.getElementById("gb-time").innerHTML = `ساعت ثبت <bdi dir="ltr" class="num">${toFaDigits(gbTimes[0])}</bdi> · درصد تغییر روزانهٔ خودکار`;
+        }
+
+        if (Array.isArray(data.target_alerts)) {
+          renderTargetAlerts(data.target_alerts);
+        }
+
+        if (data.checked_at) {
+          document.getElementById("status-line").innerHTML = `قیمت ها به تومان · آخرین بررسی <bdi dir="ltr" class="num">${toFaDigits(data.checked_at)}</bdi>`;
+        }
+
+        renderImpliedUsd(data.implied_usd || [], data.usd_price);
+        renderTrades();
+        if (!document.getElementById("be-buy-price").value) syncBreakevenFromAsset();
+        else calcBreakeven();
+
+        renderChips();
+        syncCalc();
+        updatePortfolioTotals();
+      }
+
+      async function refreshLive() {
+        const btn = document.getElementById("refresh-btn");
+        btn.classList.add("loading");
+        try {
+          const res = await fetch("api/prices", { cache: "no-store" });
+          if (res.ok) render(await res.json());
+        } catch (e) {
+          document.getElementById("status-line").textContent = "خطا در گرفتن نرخ تازه؛ نمایش آخرین داده ذخیره شده";
+        } finally {
+          btn.classList.remove("loading");
+        }
+      }
+
+      buildHoldingsUI();
+      document.getElementById("refresh-btn").addEventListener("click", refreshLive);
+      document.getElementById("in-usdt").addEventListener("input", () => { activeInput = "usdt"; syncCalc(); });
+      document.getElementById("in-tmn").addEventListener("input", () => { activeInput = "tmn"; syncCalc(); });
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") refreshLive();
+      });
+      document.getElementById("in-usdt").value = "100";
+
+      if (currentData) render(currentData);
+      else refreshLive();
+      loadCompare();
+    })();
+  </script>
+</body>
+</html>
