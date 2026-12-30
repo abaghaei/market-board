@@ -2979,6 +2979,31 @@
         renderAuthUI(s);
         if (s) pullCloud(false);
       });
+
+      // Handle Supabase email confirmation redirect hash (#access_token=...&refresh_token=...)
+      if (window.location.hash && window.location.hash.includes("access_token=")) {
+        const hp = new URLSearchParams(window.location.hash.slice(1));
+        const at = hp.get("access_token");
+        const rt = hp.get("refresh_token");
+        if (at) {
+          fetch(`${SUPA_URL}/auth/v1/user`, {
+            headers: { "apikey": SUPA_KEY, "Authorization": `Bearer ${at}` },
+          }).then(r => r.ok ? r.json() : null).then(user => {
+            if (!user) return;
+            const sess = {
+              access_token: at,
+              refresh_token: rt || "",
+              expires_in: Number(hp.get("expires_in") || 3600),
+              expires_at: Math.floor(Date.now() / 1000) + Number(hp.get("expires_in") || 3600),
+              user,
+            };
+            saveSession(sess);
+            renderAuthUI(sess);
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+            pullCloud(true);
+          }).catch(() => {});
+        }
+      }
     })();
   </script>
 </body>
