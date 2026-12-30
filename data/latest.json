@@ -1,16 +1,16 @@
 {
-  "checked_at": "02:21",
-  "updated_iso": "2026-12-31T02:21:10.367887+03:30",
+  "checked_at": "02:51",
+  "updated_iso": "2026-12-31T02:51:03.834781+03:30",
   "usdt": [
     {
       "id": "nobitex",
       "name": "نوبیتکس",
       "en": "Nobitex",
-      "price": 302250,
+      "price": 302300,
       "low": 295800,
       "high": 302497,
-      "change_pct": 1.66,
-      "ts": "02:21",
+      "change_pct": 1.68,
+      "ts": "02:50",
       "stale": false
     },
     {
@@ -21,7 +21,7 @@
       "low": 295930,
       "high": 301865,
       "change_pct": 1.59,
-      "ts": "02:21",
+      "ts": "02:50",
       "stale": false
     },
     {
@@ -32,26 +32,26 @@
       "low": 295501,
       "high": 301663,
       "change_pct": 1.37,
-      "ts": "02:21",
+      "ts": "02:51",
       "stale": false
     }
   ],
-  "usdt_avg": 300969,
+  "usdt_avg": 300985,
   "usdt_min": 300009,
-  "usdt_max": 302250,
-  "usdt_spread": 2241,
-  "usdt_spread_pct": 0.75,
+  "usdt_max": 302300,
+  "usdt_spread": 2291,
+  "usdt_spread_pct": 0.76,
   "best_buy_ex": "والکس",
   "best_sell_ex": "نوبیتکس",
   "usd_price": 293500,
-  "usdt_usd_diff": 7469,
-  "usdt_usd_diff_pct": 2.54,
+  "usdt_usd_diff": 7485,
+  "usdt_usd_diff_pct": 2.55,
   "implied_usd": [
     {
       "id": "gold18",
       "name": "طلای ۱۸ عیار",
-      "implied_usd": 296987,
-      "diff_vs_usd_pct": 1.19,
+      "implied_usd": 297457,
+      "diff_vs_usd_pct": 1.35,
       "note": "بر اساس اونس جهانی"
     },
     {
@@ -78,22 +78,22 @@
     {
       "id": "fund_tala",
       "name": "صندوق طلا (س. کالای پارسیان)",
-      "implied_usd": 296482,
-      "diff_vs_usd_pct": 1.02,
+      "implied_usd": 296951,
+      "diff_vs_usd_pct": 1.18,
       "note": "از روی دلار طلای ۱۸ و حباب NAV"
     },
     {
       "id": "fund_ayar",
       "name": "صندوق عیار (مفید)",
-      "implied_usd": 298323,
-      "diff_vs_usd_pct": 1.64,
+      "implied_usd": 298796,
+      "diff_vs_usd_pct": 1.8,
       "note": "از روی دلار طلای ۱۸ و حباب NAV"
     },
     {
       "id": "fund_kahroba",
       "name": "صندوق کهربا",
-      "implied_usd": 296809,
-      "diff_vs_usd_pct": 1.13,
+      "implied_usd": 297279,
+      "diff_vs_usd_pct": 1.29,
       "note": "از روی دلار طلای ۱۸ و حباب NAV"
     }
   ],
@@ -104,15 +104,15 @@
       "name": "طلای ۱۸ عیار",
       "unit": "هر گرم",
       "currency": "IRT",
-      "price": 25240000,
-      "low": 25240000,
-      "high": 25240000,
-      "change_pct": -0.07,
+      "price": 25280000,
+      "low": 25280000,
+      "high": 25280000,
+      "change_pct": 0.08,
       "bubble": null,
       "bubble_pct": null,
       "source": "goldapps",
-      "jalali": "1405/10/10 01:54:21",
-      "time": "01:54",
+      "jalali": "1405/10/10 02:28:20",
+      "time": "02:28",
       "stale": false
     },
     {
@@ -121,15 +121,15 @@
       "name": "طلای ۲۴ عیار",
       "unit": "هر گرم",
       "currency": "IRT",
-      "price": 33653300,
-      "low": 33653300,
-      "high": 33653300,
-      "change_pct": -0.07,
+      "price": 33706700,
+      "low": 33706700,
+      "high": 33706700,
+      "change_pct": 0.09,
       "bubble": null,
       "bubble_pct": null,
       "source": "goldapps",
-      "jalali": "1405/10/10 01:54:21",
-      "time": "01:54",
+      "jalali": "1405/10/10 02:28:20",
+      "time": "02:28",
       "stale": false
     },
     {
@@ -193,7 +193,7 @@
       "currency": "IRT",
       "price": 17670,
       "source": "tsetmc",
-      "time": "02:20",
+      "time": "02:50",
       "stale": false,
       "change_pct": 1.16,
       "change_source": "soodino",
@@ -247,8 +247,8 @@
       "id": "bar_milli",
       "name": "شمش میلی ۱ گرمی",
       "unit": "۱۸ عیار",
-      "price": 28764738,
-      "time": "02:21",
+      "price": 28763595,
+      "time": "02:51",
       "source": "milli.gallery",
       "stale": false,
       "change_pct": 0.01,
@@ -260,7 +260,7 @@
       "name": "شمش زربد ۵ گرمی",
       "unit": "۱۸ عیار",
       "price": 131204153,
-      "time": "02:21",
+      "time": "02:51",
       "source": "zarniv.ir",
       "stale": false,
       "change_pct": 0.0,
