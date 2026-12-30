@@ -1053,6 +1053,79 @@
       gap: 8px;
       font-size: 12.5px;
     }
+    .auth-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .auth-input {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: var(--fill);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font: inherit;
+      font-size: 14px;
+      direction: ltr;
+      text-align: left;
+    }
+    .auth-input:focus { outline: 2px solid var(--accent, #d4a63a); border-color: transparent; }
+    .auth-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+    .auth-primary {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      background: #d4a63a;
+      color: #111827;
+      font: inherit;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .auth-secondary {
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 12px;
+      padding: 11px 14px;
+      background: var(--fill);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .auth-danger {
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 12px;
+      padding: 10px 14px;
+      background: transparent;
+      color: #ef4444;
+      font: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .auth-msg { font-size: 12.5px; color: var(--quiet); min-height: 18px; line-height: 1.6; }
+    .auth-msg.err { color: #ef4444; }
+    .auth-msg.ok { color: #16a34a; }
+    .auth-info-box {
+      background: var(--fill);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
   </style>
 </head>
 <body>
@@ -1063,6 +1136,7 @@
         <div class="subtitle" id="status-line">قیمت ها به تومان · برای نمودار روی هر مورد بزن</div>
       </div>
       <div class="header-actions">
+        <button class="help-btn" id="open-auth-btn" type="button" aria-label="حساب کاربری و سینک ابری">ورود و سینک</button>
         <button class="help-btn" id="open-all-help" type="button" aria-label="راهنمای اصطلاحات">؟ راهنما</button>
         <button class="refresh-btn" id="refresh-btn" type="button">
           <span class="spin" aria-hidden="true"></span>
@@ -1382,6 +1456,46 @@
         <button class="close-btn" id="help-close" type="button">بستن</button>
       </div>
       <div class="help-list" id="help-list"></div>
+    </div>
+  </div>
+
+  <!-- Supabase Auth & Cloud Sync Bottom Sheet -->
+  <div class="sheet-backdrop" id="auth-sheet" role="dialog" aria-modal="true" aria-labelledby="auth-sheet-title">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="auth-sheet-title">حساب کاربری و سینک ابری</h3>
+        <button class="close-btn" id="auth-close" type="button">بستن</button>
+      </div>
+      <div id="auth-logged-out">
+        <div class="auth-info-box">
+          با ورود به حساب، سبد دارایی و خریدها و آلارم‌های تو بین همهٔ دستگاه‌ها (اندروید، آیفون و کامپیوتر) خودکار سینک میشن.
+          اطلاعات فقط برای حساب خودت قفل میشه.
+        </div>
+        <div class="auth-form">
+          <input class="auth-input" id="auth-email" type="email" placeholder="you@example.com" autocomplete="email" />
+          <input class="auth-input" id="auth-password" type="password" placeholder="Password (min 6 chars)" autocomplete="current-password" />
+          <div class="auth-btn-row">
+            <button class="auth-primary" id="auth-signin-btn" type="button">ورود</button>
+            <button class="auth-secondary" id="auth-signup-btn" type="button">ساخت حساب</button>
+          </div>
+          <div class="auth-msg" id="auth-msg"></div>
+        </div>
+      </div>
+      <div id="auth-logged-in" style="display:none;">
+        <div class="auth-info-box">
+          <div>وضعیت: <strong>متصل و در حال سینک خودکار</strong></div>
+          <div>حساب: <bdi dir="ltr" id="auth-user-email" style="font-weight:700;"></bdi></div>
+          <div id="auth-sync-status" style="color:var(--quiet);font-size:12px;margin-top:4px;"></div>
+        </div>
+        <div class="auth-form">
+          <div class="auth-btn-row">
+            <button class="auth-primary" id="auth-sync-now-btn" type="button">دریافت از ابر</button>
+            <button class="auth-secondary" id="auth-push-now-btn" type="button">ذخیره در ابر</button>
+          </div>
+          <button class="auth-danger" id="auth-signout-btn" type="button">خروج از حساب</button>
+          <div class="auth-msg" id="auth-msg-in"></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2646,6 +2760,225 @@
       if (currentData) render(currentData);
       else refreshLive();
       loadCompare();
+    })();
+  </script>
+
+  <script>
+    // Supabase Email/Password Auth + RLS Cloud Sync (pure REST, zero external CDN dependency)
+    (function () {
+      const SUPA_URL = "https://qzgwjfmjvwrvkuqwmqkw.supabase.co";
+      const SUPA_KEY = "sb_publishable_P3daPQuVlKcutnkTrRUQqw_jBWhXw_3";
+      const SESSION_KEY = "mb_supa_session_v1";
+      const SYNC_EXACT = new Set(["mb_trades_v1", "mb_alerts_v1", "mb_snapshots_v1"]);
+      const isSyncKey = (k) => k && (k.startsWith("hold_") || k.startsWith("avg_") || SYNC_EXACT.has(k));
+
+      let suppressPush = false;
+      let pushTimer = null;
+
+      const btn = document.getElementById("open-auth-btn");
+      const sheet = document.getElementById("auth-sheet");
+      const viewOut = document.getElementById("auth-logged-out");
+      const viewIn = document.getElementById("auth-logged-in");
+      const msgOut = document.getElementById("auth-msg");
+      const msgIn = document.getElementById("auth-msg-in");
+      const syncStatus = document.getElementById("auth-sync-status");
+
+      const loadSession = () => {
+        try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch { return null; }
+      };
+      const saveSession = (s) => {
+        try {
+          if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+          else localStorage.removeItem(SESSION_KEY);
+        } catch {}
+      };
+      const setMsg = (el, text, cls) => {
+        el.className = "auth-msg" + (cls ? " " + cls : "");
+        el.textContent = text || "";
+      };
+      const collectState = () => {
+        const out = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (isSyncKey(k)) out[k] = localStorage.getItem(k);
+        }
+        return out;
+      };
+      const applyState = (data) => {
+        if (!data || typeof data !== "object") return;
+        suppressPush = true;
+        try {
+          Object.entries(data).forEach(([k, v]) => {
+            if (isSyncKey(k) && v !== null && v !== undefined) {
+              localStorage.setItem(k, String(v));
+            }
+          });
+        } finally {
+          suppressPush = false;
+        }
+      };
+
+      const renderAuthUI = (session) => {
+        if (session && session.access_token && session.user) {
+          btn.innerHTML = '<span class="auth-dot"></span>حساب من';
+          viewOut.style.display = "none";
+          viewIn.style.display = "block";
+          document.getElementById("auth-user-email").textContent = session.user.email || "";
+        } else {
+          btn.textContent = "ورود و سینک";
+          viewOut.style.display = "block";
+          viewIn.style.display = "none";
+        }
+      };
+
+      async function getValidSession() {
+        let s = loadSession();
+        if (!s || !s.access_token) return null;
+        const nowSec = Math.floor(Date.now() / 1000);
+        if (s.expires_at && s.expires_at - 60 > nowSec) return s;
+        if (!s.refresh_token) { saveSession(null); return null; }
+        try {
+          const r = await fetch(`${SUPA_URL}/auth/v1/token?grant_type=refresh_token`, {
+            method: "POST",
+            headers: { "apikey": SUPA_KEY, "Content-Type": "application/json" },
+            body: JSON.stringify({ refresh_token: s.refresh_token }),
+          });
+          if (!r.ok) { saveSession(null); renderAuthUI(null); return null; }
+          const fresh = await r.json();
+          fresh.expires_at = Math.floor(Date.now() / 1000) + (fresh.expires_in || 3600);
+          saveSession(fresh);
+          return fresh;
+        } catch {
+          return s;
+        }
+      }
+
+      async function pushCloud(manual) {
+        const s = await getValidSession();
+        if (!s || !s.user) return false;
+        const payload = {
+          user_id: s.user.id,
+          data: collectState(),
+          updated_at: new Date().toISOString(),
+        };
+        const r = await fetch(`${SUPA_URL}/rest/v1/user_state?on_conflict=user_id`, {
+          method: "POST",
+          headers: {
+            "apikey": SUPA_KEY,
+            "Authorization": `Bearer ${s.access_token}`,
+            "Content-Type": "application/json",
+            "Prefer": "resolution=merge-duplicates,return=minimal",
+          },
+          body: JSON.stringify(payload),
+        });
+        if (r.ok) {
+          const hhmm = new Date().toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" });
+          syncStatus.textContent = `آخرین ذخیره در ابر: ${hhmm}`;
+          if (manual) setMsg(msgIn, "سبد و خریدها در ابر ذخیره شد.", "ok");
+          return true;
+        }
+        const err = await r.text();
+        if (manual) setMsg(msgIn, "خطا در ذخیره: " + err.slice(0, 120), "err");
+        return false;
+      }
+
+      async function pullCloud(reloadAfter) {
+        const s = await getValidSession();
+        if (!s || !s.user) return false;
+        const r = await fetch(`${SUPA_URL}/rest/v1/user_state?user_id=eq.${encodeURIComponent(s.user.id)}&select=data,updated_at`, {
+          headers: {
+            "apikey": SUPA_KEY,
+            "Authorization": `Bearer ${s.access_token}`,
+          },
+        });
+        if (!r.ok) {
+          setMsg(msgIn, "خطا در خواندن اطلاعات ابری.", "err");
+          return false;
+        }
+        const rows = await r.json();
+        if (rows && rows.length && rows[0].data && Object.keys(rows[0].data).length > 0) {
+          applyState(rows[0].data);
+          const hhmm = new Date().toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" });
+          syncStatus.textContent = `آخرین همگام‌سازی: ${hhmm}`;
+          if (reloadAfter) {
+            setMsg(msgIn, "اطلاعات از ابر دریافت شد؛ صفحه تازه میشه...", "ok");
+            setTimeout(() => location.reload(), 450);
+          }
+          return true;
+        }
+        await pushCloud(false);
+        if (reloadAfter) setMsg(msgIn, "اطلاعات فعلی این دستگاه روی حساب ابریت ذخیره شد.", "ok");
+        return true;
+      }
+
+      const origSetItem = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (key, value) {
+        origSetItem.call(this, key, value);
+        if (!suppressPush && this === window.localStorage && isSyncKey(key) && loadSession()) {
+          clearTimeout(pushTimer);
+          pushTimer = setTimeout(() => { pushCloud(false); }, 1200);
+        }
+      };
+
+      async function handleAuth(mode) {
+        const email = document.getElementById("auth-email").value.trim();
+        const password = document.getElementById("auth-password").value;
+        if (!email || password.length < 6) {
+          setMsg(msgOut, "ایمیل معتبر و رمز حداقل ۶ کاراکتری وارد کن.", "err");
+          return;
+        }
+        setMsg(msgOut, mode === "signup" ? "در حال ساخت حساب..." : "در حال ورود...");
+        const ep = mode === "signup" ? "/auth/v1/signup" : "/auth/v1/token?grant_type=password";
+        try {
+          const r = await fetch(`${SUPA_URL}${ep}`, {
+            method: "POST",
+            headers: { "apikey": SUPA_KEY, "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password }),
+          });
+          const data = await r.json();
+          if (!r.ok) {
+            setMsg(msgOut, data.msg || data.error_description || data.error || "ورود ناموفق بود.", "err");
+            return;
+          }
+          if (!data.access_token) {
+            setMsg(msgOut, "حساب ساخته شد! لینک تأیید به ایمیلت ارسال شد؛ بعد از تأیید، با دکمه ورود وارد شو.", "ok");
+            return;
+          }
+          data.expires_at = Math.floor(Date.now() / 1000) + (data.expires_in || 3600);
+          saveSession(data);
+          renderAuthUI(data);
+          setMsg(msgOut, "");
+          await pullCloud(true);
+        } catch {
+          setMsg(msgOut, "ارتباط با سرور حساب برقرار نشد.", "err");
+        }
+      }
+
+      btn.addEventListener("click", () => { renderAuthUI(loadSession()); sheet.classList.add("open"); });
+      document.getElementById("auth-close").addEventListener("click", () => sheet.classList.remove("open"));
+      sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.classList.remove("open"); });
+      document.getElementById("auth-signin-btn").addEventListener("click", () => handleAuth("signin"));
+      document.getElementById("auth-signup-btn").addEventListener("click", () => handleAuth("signup"));
+      document.getElementById("auth-sync-now-btn").addEventListener("click", () => pullCloud(true));
+      document.getElementById("auth-push-now-btn").addEventListener("click", () => pushCloud(true));
+      document.getElementById("auth-signout-btn").addEventListener("click", async () => {
+        const s = loadSession();
+        if (s && s.access_token) {
+          fetch(`${SUPA_URL}/auth/v1/logout`, {
+            method: "POST",
+            headers: { "apikey": SUPA_KEY, "Authorization": `Bearer ${s.access_token}` },
+          }).catch(() => {});
+        }
+        saveSession(null);
+        renderAuthUI(null);
+        setMsg(msgIn, "");
+        setMsg(msgOut, "از حساب خارج شدی.", "ok");
+      });
+
+      getValidSession().then((s) => {
+        renderAuthUI(s);
+        if (s) pullCloud(false);
+      });
     })();
   </script>
 </body>

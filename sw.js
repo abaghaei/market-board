@@ -1,4 +1,4 @@
-const CACHE_NAME = "market-board-pwa-v1";
+const CACHE_NAME = "market-board-pwa-v2";
 const STATIC_ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./Vazirmatn.ttf", "./Vazirmatn-ExtraBold.ttf"];
 
 self.addEventListener("install", (e) => {
