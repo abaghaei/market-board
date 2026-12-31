@@ -18,8 +18,8 @@
       "symbol": "USDT_IRR",
       "name": "تتر (USDT)",
       "currency": "IRT",
-      "chg_7d": 1.65,
-      "chg_30d": -0.94
+      "chg_7d": 3.01,
+      "chg_30d": 1.33
     },
     {
       "symbol": "USD_IRR_FREE",
@@ -36,5 +36,5 @@
       "chg_30d": -0.8
     }
   ],
-  "updated_iso": "2026-12-31T04:21:00.044822+03:30"
+  "updated_iso": "2026-12-31T04:51:24.999165+03:30"
 }
