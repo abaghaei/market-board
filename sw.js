@@ -1,5 +1,5 @@
-const CACHE_NAME = "market-board-pwa-v4";
-const STATIC_ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./Vazirmatn.ttf", "./Vazirmatn-ExtraBold.ttf"];
+const CACHE_NAME = "market-board-pwa-v5";
+const STATIC_ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./Vazirmatn.ttf", "./Vazirmatn-ExtraBold.ttf"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(STATIC_ASSETS)).then(() => self.skipWaiting()));
