@@ -1,6 +1,6 @@
 {
-  "checked_at": "05:51",
-  "updated_iso": "2026-12-31T05:51:17.382146+03:30",
+  "checked_at": "06:20",
+  "updated_iso": "2026-12-31T06:20:58.885699+03:30",
   "usdt": [
     {
       "id": "nobitex",
@@ -9,8 +9,8 @@
       "price": 302300,
       "low": 295800,
       "high": 302497,
-      "change_pct": 1.68,
-      "ts": "05:51",
+      "change_pct": 1.61,
+      "ts": "06:20",
       "stale": false
     },
     {
@@ -21,7 +21,7 @@
       "low": 295930,
       "high": 301865,
       "change_pct": 1.59,
-      "ts": "05:51",
+      "ts": "06:20",
       "stale": false
     },
     {
@@ -32,7 +32,7 @@
       "low": 295501,
       "high": 301663,
       "change_pct": 1.37,
-      "ts": "05:51",
+      "ts": "06:20",
       "stale": false
     }
   ],
@@ -50,50 +50,50 @@
     {
       "id": "gold18",
       "name": "طلای ۱۸ عیار",
-      "implied_usd": 297066,
-      "diff_vs_usd_pct": 1.21,
+      "implied_usd": 296621,
+      "diff_vs_usd_pct": 1.06,
       "note": "بر اساس اونس جهانی"
     },
     {
       "id": "emami",
       "name": "سکه امامی",
-      "implied_usd": 306401,
-      "diff_vs_usd_pct": 4.4,
+      "implied_usd": 306244,
+      "diff_vs_usd_pct": 4.34,
       "note": "وزن خالص ۷.۳۲۲ گرم"
     },
     {
       "id": "half",
       "name": "نیم سکه",
-      "implied_usd": 314337,
-      "diff_vs_usd_pct": 7.1,
+      "implied_usd": 314176,
+      "diff_vs_usd_pct": 7.04,
       "note": "وزن خالص ۳.۶۶۱ گرم"
     },
     {
       "id": "quarter",
       "name": "ربع سکه",
-      "implied_usd": 345362,
-      "diff_vs_usd_pct": 17.67,
+      "implied_usd": 345185,
+      "diff_vs_usd_pct": 17.61,
       "note": "وزن خالص ۱.۸۳۱ گرم"
     },
     {
       "id": "fund_tala",
       "name": "صندوق طلا (س. کالای پارسیان)",
-      "implied_usd": 296561,
-      "diff_vs_usd_pct": 1.04,
+      "implied_usd": 296117,
+      "diff_vs_usd_pct": 0.89,
       "note": "از روی دلار طلای ۱۸ و حباب NAV"
     },
     {
       "id": "fund_ayar",
       "name": "صندوق عیار (مفید)",
-      "implied_usd": 298403,
-      "diff_vs_usd_pct": 1.67,
+      "implied_usd": 297956,
+      "diff_vs_usd_pct": 1.52,
       "note": "از روی دلار طلای ۱۸ و حباب NAV"
     },
     {
       "id": "fund_kahroba",
       "name": "صندوق کهربا",
-      "implied_usd": 296888,
-      "diff_vs_usd_pct": 1.15,
+      "implied_usd": 296443,
+      "diff_vs_usd_pct": 1.0,
       "note": "از روی دلار طلای ۱۸ و حباب NAV"
     }
   ],
@@ -104,15 +104,15 @@
       "name": "طلای ۱۸ عیار",
       "unit": "هر گرم",
       "currency": "IRT",
-      "price": 25303000,
-      "low": 25303000,
-      "high": 25303000,
-      "change_pct": 0.17,
+      "price": 25278000,
+      "low": 25278000,
+      "high": 25278000,
+      "change_pct": 0.08,
       "bubble": null,
       "bubble_pct": null,
       "source": "goldapps",
-      "jalali": "1405/10/10 05:26:42",
-      "time": "05:26",
+      "jalali": "1405/10/10 05:52:43",
+      "time": "05:52",
       "stale": false
     },
     {
@@ -121,15 +121,15 @@
       "name": "طلای ۲۴ عیار",
       "unit": "هر گرم",
       "currency": "IRT",
-      "price": 33737300,
-      "low": 33737300,
-      "high": 33737300,
-      "change_pct": 0.18,
+      "price": 33704000,
+      "low": 33704000,
+      "high": 33704000,
+      "change_pct": 0.08,
       "bubble": null,
       "bubble_pct": null,
       "source": "goldapps",
-      "jalali": "1405/10/10 05:26:42",
-      "time": "05:26",
+      "jalali": "1405/10/10 05:52:43",
+      "time": "05:52",
       "stale": false
     },
     {
@@ -193,7 +193,7 @@
       "currency": "IRT",
       "price": 17670,
       "source": "tsetmc",
-      "time": "05:51",
+      "time": "06:20",
       "stale": false,
       "change_pct": 1.16,
       "change_source": "soodino",
@@ -247,11 +247,11 @@
       "id": "bar_milli",
       "name": "شمش میلی ۱ گرمی",
       "unit": "۱۸ عیار",
-      "price": 28770453,
-      "time": "05:51",
+      "price": 28768167,
+      "time": "06:20",
       "source": "milli.gallery",
       "stale": false,
-      "change_pct": 0.03,
+      "change_pct": 0.02,
       "prev_price": 28761309,
       "change_ref_date": "2026-12-30"
     },
@@ -260,7 +260,7 @@
       "name": "شمش زربد ۵ گرمی",
       "unit": "۱۸ عیار",
       "price": 131204153,
-      "time": "05:51",
+      "time": "06:20",
       "source": "zarniv.ir",
       "stale": false,
       "change_pct": 0.0,
@@ -292,15 +292,15 @@
       "name": "یورو آزاد",
       "unit": "تومان",
       "currency": "IRT",
-      "price": 313800,
-      "low": 313800,
-      "high": 313800,
-      "change_pct": 0.28,
+      "price": 313500,
+      "low": 313500,
+      "high": 313500,
+      "change_pct": 0.19,
       "bubble": null,
       "bubble_pct": null,
       "source": "alanchand",
-      "jalali": "1405/10/10 04:40:58",
-      "time": "04:40",
+      "jalali": "1405/10/10 05:51:02",
+      "time": "05:51",
       "stale": false
     },
     {
@@ -309,15 +309,15 @@
       "name": "اونس جهانی طلا",
       "unit": "دلار",
       "currency": "USD",
-      "price": 3532.37,
+      "price": 3534.18,
       "low": 3517.38,
-      "high": 3532.37,
-      "change_pct": 0.12,
+      "high": 3534.86,
+      "change_pct": 0.17,
       "bubble": null,
       "bubble_pct": null,
       "source": "tgju",
-      "jalali": "1405/10/10 05:25:44",
-      "time": "05:25",
+      "jalali": "1405/10/10 05:57:47",
+      "time": "05:57",
       "stale": false
     }
   ],
