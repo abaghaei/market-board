@@ -1,6 +1,6 @@
 {
-  "checked_at": "05:20",
-  "updated_iso": "2026-12-31T05:20:57.706014+03:30",
+  "checked_at": "05:28",
+  "updated_iso": "2026-12-31T05:28:31.878744+03:30",
   "usdt": [
     {
       "id": "nobitex",
@@ -10,7 +10,7 @@
       "low": 295800,
       "high": 302497,
       "change_pct": 1.68,
-      "ts": "05:20",
+      "ts": "05:28",
       "stale": false
     },
     {
@@ -21,7 +21,7 @@
       "low": 295930,
       "high": 301865,
       "change_pct": 1.59,
-      "ts": "05:20",
+      "ts": "05:28",
       "stale": false
     },
     {
@@ -32,7 +32,7 @@
       "low": 295501,
       "high": 301663,
       "change_pct": 1.37,
-      "ts": "05:20",
+      "ts": "05:28",
       "stale": false
     }
   ],
@@ -193,7 +193,7 @@
       "currency": "IRT",
       "price": 17670,
       "source": "tsetmc",
-      "time": "05:20",
+      "time": "05:27",
       "stale": false,
       "change_pct": 1.16,
       "change_source": "soodino",
@@ -248,7 +248,7 @@
       "name": "شمش میلی ۱ گرمی",
       "unit": "۱۸ عیار",
       "price": 28768167,
-      "time": "05:20",
+      "time": "05:28",
       "source": "milli.gallery",
       "stale": false,
       "change_pct": 0.02,
@@ -260,7 +260,7 @@
       "name": "شمش زربد ۵ گرمی",
       "unit": "۱۸ عیار",
       "price": 131204153,
-      "time": "05:20",
+      "time": "05:28",
       "source": "zarniv.ir",
       "stale": false,
       "change_pct": 0.0,
