@@ -2,14 +2,13 @@
 <html lang="fa" dir="rtl" data-wide>
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>تابلوی تتر، طلا و سکه</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <meta name="theme-color" content="#d4a63a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="تتر و طلا" />
-
   <style>
     @font-face {
       font-family: "VazirmatnLocal";
@@ -85,24 +84,31 @@
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
+      max-width: 100%;
       background: var(--ground);
       color: var(--text);
       font-family: "VazirmatnLocal", system-ui, -apple-system, sans-serif;
       font-variant-numeric: tabular-nums;
       -webkit-tap-highlight-color: transparent;
       direction: rtl;
+      overflow-x: clip;
     }
 
     body {
-      padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+      padding: 16px 14px calc(36px + env(safe-area-inset-bottom));
+      overflow-x: clip;
     }
 
     .wrap {
       max-width: 780px;
+      width: 100%;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 14px;
+      min-width: 0;
+      overflow-x: clip;
     }
 
     .num, .en {
@@ -116,13 +122,21 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding: 4px 2px 2px;
+      flex-wrap: wrap;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .title-block {
+      flex: 1 1 160px;
+      min-width: 0;
     }
 
     .title-block h1 {
       margin: 0;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
       line-height: 1.25;
       letter-spacing: -0.01em;
@@ -130,7 +144,7 @@
 
     .subtitle {
       margin-top: 2px;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--quiet);
     }
 
@@ -140,17 +154,18 @@
       background: var(--card);
       color: var(--text);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      height: 44px;
-      padding: 0 16px;
+      height: 40px;
+      padding: 0 12px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: transform 120ms ease-out, opacity 120ms ease-out;
       flex-shrink: 0;
+      white-space: nowrap;
     }
     .refresh-btn:active { transform: scale(0.96); }
     .refresh-btn.loading { opacity: 0.65; pointer-events: none; }
@@ -168,13 +183,13 @@
 
     .grid-main {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
     }
 
     @media (min-width: 700px) {
       .grid-main {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: start;
       }
       .span-all { grid-column: 1 / -1; }
@@ -184,6 +199,9 @@
       background: var(--card);
       border-radius: var(--radius-card);
       padding: 18px;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
     }
 
     .card-head {
@@ -462,7 +480,8 @@
     }
     .donut-legend {
       flex: 1;
-      min-width: 180px;
+      min-width: 140px;
+      max-width: 100%;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -772,26 +791,66 @@
     }
     .chart-box {
       width: 100%;
-      height: 190px;
       background: var(--fill);
       border-radius: 16px;
-      padding: 12px 10px 8px;
+      padding: 12px 10px 10px;
       display: flex;
       flex-direction: column;
+      gap: 6px;
+    }
+    .chart-hover-bar {
+      min-height: 22px;
+      display: flex;
+      align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--quiet);
+      padding: 0 4px;
+      flex-wrap: wrap;
+    }
+    .chart-hover-bar strong {
+      color: var(--text);
+      font-weight: 800;
     }
     .chart-box svg {
       width: 100%;
-      height: 135px;
+      height: auto;
       display: block;
-      overflow: visible;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
     }
     .chart-axis {
       display: flex;
       justify-content: space-between;
       font-size: 11px;
       color: var(--quiet);
-      direction: ltr;
+      direction: rtl;
+    }
+    .chart-grid-line {
+      stroke: var(--faint);
+      stroke-opacity: 0.25;
+      stroke-dasharray: 3 3;
+      stroke-width: 1;
+    }
+    .chart-tick-y {
+      fill: var(--quiet);
+      font-size: 10.5px;
+      font-family: "VazirmatnLocal", system-ui, sans-serif;
+      text-anchor: end;
+    }
+    .chart-tick-x {
+      fill: var(--quiet);
+      font-size: 10.5px;
+      font-family: "VazirmatnLocal", system-ui, sans-serif;
+      text-anchor: middle;
+    }
+    .chart-crosshair {
+      stroke: var(--quiet);
+      stroke-opacity: 0.55;
+      stroke-dasharray: 3 3;
+      stroke-width: 1.2;
     }
 
     .foot {
@@ -926,27 +985,199 @@
     .arb-val { font-size: 13px; font-weight: 800; color: var(--text); }
 
     /* Portfolio history chart */
+    .tab-hidden { display: none !important; }
+    .mb-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 5px;
+      margin-bottom: 2px;
+      min-width: 0;
+    }
+    .mb-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 6px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .mb-tab.active {
+      background: var(--key);
+      color: var(--on-key);
+    }
+    .val-glance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      min-width: 0;
+    }
+    @media (max-width: 480px) {
+      .val-glance-grid { grid-template-columns: 1fr; }
+    }
+    .val-tile {
+      background: var(--fill);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .val-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--quiet);
+      font-weight: 600;
+    }
+    .val-tile-val {
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      min-width: 0;
+    }
+    .sim-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 8px 0 10px;
+    }
+    .sim-result {
+      background: var(--fill);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .sim-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sim-bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sim-bar-track {
+      height: 8px;
+      background: rgba(128, 128, 128, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .sim-bar-fill {
+      height: 100%;
+      background: var(--key);
+      border-radius: 999px;
+      transition: width 180ms ease;
+    }
+
     .port-chart-wrap {
       background: var(--fill);
       border-radius: 16px;
-      padding: 12px 14px;
+      padding: 14px;
       margin-bottom: 14px;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
     }
     .port-chart-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
+    }
+    .port-analysis-details {
+      margin-top: 10px;
+      border-top: 1px solid rgba(128, 128, 128, 0.14);
+      padding-top: 10px;
+      min-width: 0;
+    }
+    .port-analysis-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--quiet);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .port-analysis-summary::-webkit-details-marker { display: none; }
+    .port-analysis-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+    .port-analysis-lead {
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .port-analysis-pill {
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .port-analysis-list {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .port-analysis-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      background: var(--card);
+      border-radius: 10px;
+      padding: 8px 10px;
+      min-width: 0;
+      flex-wrap: wrap;
     }
     .port-chart-svg {
       width: 100%;
-      height: 110px;
+      height: auto;
       display: block;
-      overflow: visible;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     /* Implied USD table/grid */
@@ -1145,9 +1376,26 @@
       </div>
     </header>
 
+    <nav class="mb-tabs" role="tablist" aria-label="بخش‌های تابلو">
+      <button class="mb-tab active" type="button" data-tab-btn="market" role="tab" aria-selected="true">بازار زنده</button>
+      <button class="mb-tab" type="button" data-tab-btn="portfolio" role="tab" aria-selected="false">سبد من</button>
+      <button class="mb-tab" type="button" data-tab-btn="tools" role="tab" aria-selected="false">ابزار و آلارم</button>
+    </nav>
+
     <div class="grid-main">
+      <!-- One-Glance Valuation Card -->
+      <section class="card span-all" id="val-glance-card" data-tab="market" aria-label="الان چی ارزونه یا گرونه">
+        <div class="card-head" style="margin-bottom:8px;">
+          <h2 class="card-title">الان چی ارزونه / گرونه؟</h2>
+          <span class="card-meta" style="font-size:11px;">یک‌نگاه</span>
+        </div>
+        <div class="val-glance-grid" id="val-glance-grid">
+          <div class="empty-msg">در حال بررسی…</div>
+        </div>
+      </section>
+
       <!-- FX & Global Card -->
-      <section class="card span-all" aria-label="ارز و اونس جهانی">
+      <section class="card span-all" data-tab="market" aria-label="ارز و اونس جهانی">
         <div class="card-head" style="margin-bottom:10px;">
           <h2 class="card-title">دلار، یورو و اونس جهانی</h2>
           <span class="card-meta">برای نمودار ۷/۳۰ روزه لمس کن</span>
@@ -1158,7 +1406,7 @@
       </section>
 
       <!-- USDT Card -->
-      <section class="card" aria-label="قیمت تتر">
+      <section class="card" data-tab="market" aria-label="قیمت تتر">
         <div class="card-head">
           <span class="title-help">
             <h2 class="card-title">تتر (<bdi dir="ltr" class="en">USDT</bdi>)</h2>
@@ -1178,7 +1426,7 @@
       </section>
 
       <!-- Gold & Coin Card -->
-      <section class="card" aria-label="قیمت طلا و سکه">
+      <section class="card" data-tab="market" aria-label="قیمت طلا و سکه">
         <div class="card-head">
           <span class="title-help">
             <h2 class="card-title">طلا و سکه</h2>
@@ -1192,7 +1440,7 @@
       </section>
 
       <!-- Gold Funds Card with NAV & Bubble -->
-      <section class="card span-all" aria-label="صندوق های طلا">
+      <section class="card span-all" data-tab="market" aria-label="صندوق های طلا">
         <div class="card-head" style="margin-bottom:10px;">
           <span class="title-help">
             <h2 class="card-title">صندوق های طلا (هر واحد)</h2>
@@ -1206,7 +1454,7 @@
       </section>
 
       <!-- Gold Bars Card -->
-      <section class="card span-all" aria-label="شمش های طلای ۱۸ عیار">
+      <section class="card span-all" data-tab="market" aria-label="شمش های طلای ۱۸ عیار">
         <div class="card-head" style="margin-bottom:10px;">
           <h2 class="card-title">شمش های طلای ۱۸ عیار</h2>
           <span class="card-meta" id="gb-time">قیمت زنده هر عدد</span>
@@ -1217,7 +1465,7 @@
       </section>
 
       <!-- Implied USD Card -->
-      <section class="card span-all" aria-label="دلار ضمنی">
+      <section class="card span-all" data-tab="market" aria-label="دلار ضمنی">
         <div class="card-head" style="margin-bottom:10px;">
           <span class="title-help">
             <h2 class="card-title">دلارِ ضمنی (مقایسه با دلار آزاد)</h2>
@@ -1231,10 +1479,10 @@
       </section>
 
       <!-- Portfolio Card with Donut + PnL + Daily Snapshot -->
-      <section class="card span-all" id="portfolio-card" aria-label="ارزش سبد شخصی">
+      <section class="card span-all" id="portfolio-card" data-tab="portfolio" aria-label="ارزش سبد شخصی">
         <div class="card-head" style="margin-bottom:8px;">
           <h2 class="card-title">سبد دارایی من</h2>
-          <button class="chart-link-btn" id="toggle-avg-btn" type="button">میانگین خرید و سود/زیان</button>
+          <button class="chart-link-btn" id="toggle-avg-btn" type="button" style="display:none;">میانگین خرید و سود/زیان</button>
         </div>
         <div class="portfolio-total-bar">
           <div class="portfolio-tmn">
@@ -1264,8 +1512,39 @@
         <div class="hold-grid" id="hold-grid"></div>
       </section>
 
-      <!-- DCA / Trade Log Card -->
-      <section class="card span-all" aria-label="دفترچه خریدها و میانگین‌ساز">
+      <!-- What-If Rebalance Simulator Card -->
+      <section class="card span-all" id="sim-card" data-tab="portfolio" aria-label="شبیه‌ساز جابه‌جایی">
+        <div class="card-head" style="margin-bottom:8px;">
+          <h2 class="card-title">شبیه‌ساز جابه‌جایی (قبل از معامله)</h2>
+          <span class="card-meta" style="font-size:11px;">آزمایشی</span>
+        </div>
+        <div class="sim-grid">
+          <div class="field">
+            <label for="sim-from">فروش از</label>
+            <select id="sim-from"></select>
+          </div>
+          <div class="field">
+            <label for="sim-to">خرید به</label>
+            <select id="sim-to"></select>
+          </div>
+        </div>
+        <div class="field" style="margin-top:8px;">
+          <label for="sim-amount">مبلغ (میلیون تومان)</label>
+          <input id="sim-amount" type="text" inputmode="decimal" value="50" placeholder="مثلاً 50">
+        </div>
+        <div class="sim-chips">
+          <button class="chip" type="button" data-sim-amt="10">۱۰ میلیون</button>
+          <button class="chip" type="button" data-sim-amt="25">۲۵ میلیون</button>
+          <button class="chip" type="button" data-sim-amt="50">۵۰ میلیون</button>
+          <button class="chip" type="button" data-sim-amt="100">۱۰۰ میلیون</button>
+        </div>
+        <div class="sim-result" id="sim-result">
+          <div style="color:var(--quiet);">در حال محاسبه…</div>
+        </div>
+      </section>
+
+      <!-- DCA / Trade Log Card (hidden per user preference) -->
+      <section class="card span-all" data-tab="portfolio" aria-label="دفترچه خریدها و میانگین‌ساز" style="display:none !important;">
         <div class="card-head" style="margin-bottom:10px;">
           <span class="title-help">
             <h2 class="card-title">ثبت خریدها و میانگین‌ساز (<bdi dir="ltr" class="en">DCA</bdi>)</h2>
@@ -1280,7 +1559,7 @@
               <option value="usdt">تتر میانگین</option>
               <option value="usd">دلار آزاد</option>
               <option value="gold18">طلای ۱۸ عیار (گرم)</option>
-              <option value="fund_tala">صندوق طلا (پارسیان)</option>
+              <option value="fund_tala">صندوق طلا</option>
               <option value="fund_ayar">صندوق عیار (مفید)</option>
               <option value="fund_kahroba">صندوق کهربا</option>
               <option value="bar_milli">شمش میلی ۱ گرمی</option>
@@ -1310,7 +1589,7 @@
       </section>
 
       <!-- Breakeven & Fee Calculator Card -->
-      <section class="card span-all" aria-label="ماشین‌حساب کارمزد و نقطه سر‌به‌سر">
+      <section class="card span-all" data-tab="tools" aria-label="ماشین‌حساب کارمزد و نقطه سر‌به‌سر">
         <div class="card-head" style="margin-bottom:10px;">
           <span class="title-help">
             <h2 class="card-title">ماشین‌حساب کارمزد و نقطهٔ سربه‌سر</h2>
@@ -1329,7 +1608,7 @@
             <label for="be-asset">دارایی (پر کردن خودکار)</label>
             <select id="be-asset">
               <option value="gold18">طلای ۱۸ عیار</option>
-              <option value="fund_tala">صندوق طلا (پارسیان)</option>
+              <option value="fund_tala">صندوق طلا</option>
               <option value="fund_ayar">صندوق عیار (مفید)</option>
               <option value="fund_kahroba">صندوق کهربا</option>
               <option value="bar_milli">شمش میلی ۱ گرمی</option>
@@ -1368,7 +1647,7 @@
       </section>
 
       <!-- Compare Returns Card -->
-      <section class="card span-all" aria-label="مقایسه بازدهی">
+      <section class="card span-all" data-tab="portfolio" aria-label="مقایسه بازدهی">
         <div class="card-head" style="margin-bottom:10px;">
           <h2 class="card-title">مقایسه بازدهی</h2>
           <div style="display:flex; gap:6px;">
@@ -1382,7 +1661,7 @@
       </section>
 
       <!-- Custom Target Alerts Card -->
-      <section class="card span-all" aria-label="آلارم قیمت هدف">
+      <section class="card span-all" data-tab="tools" aria-label="آلارم قیمت هدف">
         <div class="card-head" style="margin-bottom:10px;">
           <h2 class="card-title">آلارم قیمت هدف من</h2>
           <span class="card-meta">بررسی خودکار هر نیم ساعت</span>
@@ -1395,7 +1674,7 @@
               <option value="gold24">طلای ۲۴ عیار (گرم)</option>
               <option value="usdt">تتر میانگین</option>
               <option value="usd">دلار آزاد</option>
-              <option value="fund_tala">صندوق طلا (پارسیان)</option>
+              <option value="fund_tala">صندوق طلا</option>
               <option value="fund_ayar">صندوق عیار (مفید)</option>
               <option value="fund_kahroba">صندوق کهربا</option>
               <option value="bar_milli">شمش میلی ۱ گرمی</option>
@@ -1423,7 +1702,7 @@
       </section>
 
       <!-- Quick USDT/Toman Converter -->
-      <section class="card span-all" aria-label="مبدل سریع تتر و تومان">
+      <section class="card span-all" data-tab="tools" aria-label="مبدل سریع تتر و تومان">
         <div class="card-head" style="margin-bottom:10px;">
           <h2 class="card-title">مبدل سریع تتر و تومان</h2>
           <span class="card-meta" id="calc-rate-label">بر اساس میانگین</span>
@@ -1517,7 +1796,7 @@
     </div>
   </div>
 
-    <script>
+  <script>
     // Static GitHub Pages PWA adapter: maps api/* to data/*.json and localStorage (100% private per device)
     (function () {
       const K_SNAP = "mb_snapshots_v1";
@@ -1526,7 +1805,7 @@
       const ASSET_LABELS = {
         usdt: "تتر (میانگین)", usd: "دلار آزاد", gold18: "طلای ۱۸ عیار", gold24: "طلای ۲۴ عیار",
         emami: "سکه امامی", half: "نیم سکه", quarter: "ربع سکه",
-        fund_tala: "صندوق طلا (س. کالای پارسیان)", fund_ayar: "صندوق عیار (مفید)",
+        fund_tala: "صندوق طلا", fund_ayar: "صندوق عیار (مفید)",
         fund_kahroba: "صندوق کهربا", bar_milli: "شمش میلی ۱ گرمی", bar_zarbod: "شمش زربد ۵ گرمی"
       };
       const loadArr = (k) => { try { const v = JSON.parse(localStorage.getItem(k) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };
@@ -1561,7 +1840,7 @@
           let snaps = loadArr(K_SNAP);
           if (tmn > 0) {
             const byD = Object.fromEntries(snaps.map(s => [s.date, s]));
-            byD[todayKey()] = { date: todayKey(), total_tmn: Math.round(tmn), total_usdt: Math.round(usdt * 10) / 10 };
+            byD[todayKey()] = { date: todayKey(), total_tmn: Math.round(tmn), total_usdt: Math.round(usdt * 10) / 10, items: Array.isArray(bodyObj.items) ? bodyObj.items : undefined };
             snaps = Object.values(byD).sort((a, b) => a.date.localeCompare(b.date)).slice(-90);
             saveArr(K_SNAP, snaps);
           }
@@ -1632,7 +1911,7 @@
       let trades = (currentData && Array.isArray(currentData.trades)) ? currentData.trades : [];
       let portChartMode = "tmn";
       let snapshotSavedKey = "";
-      let showAvgInputs = sessionStorage.getItem("show_avg_inputs") === "1";
+      let showAvgInputs = false;
       const histMemCache = {};
 
       const HELP_TERMS = {
@@ -1733,7 +2012,7 @@
         { key: "hold_gold18", avgKey: "avg_gold18", id: "gold18", label: "طلای ۱۸ عیار (گرم)", group: "gold" },
         { key: "hold_bar_milli", avgKey: "avg_bar_milli", id: "bar_milli", label: "شمش میلی ۱ گرمی ۱۸ عیار (عدد)", group: "bars" },
         { key: "hold_bar_zarbod", avgKey: "avg_bar_zarbod", id: "bar_zarbod", label: "شمش زربد ۵ گرمی ۱۸ عیار (عدد)", group: "bars" },
-        { key: "hold_fund_tala", avgKey: "avg_fund_tala", id: "fund_tala", label: "صندوق طلا · س. کالای پارسیان (واحد)", group: "funds" },
+        { key: "hold_fund_tala", avgKey: "avg_fund_tala", id: "fund_tala", label: "صندوق طلا (واحد)", group: "funds" },
         { key: "hold_fund_ayar", avgKey: "avg_fund_ayar", id: "fund_ayar", label: "صندوق عیار · مفید (واحد)", group: "funds" },
         { key: "hold_fund_kahroba", avgKey: "avg_fund_kahroba", id: "fund_kahroba", label: "صندوق کهربا (واحد)", group: "funds" },
         { key: "hold_emami", avgKey: "avg_emami", id: "emami", label: "سکه امامی (عدد)", group: "gold" },
@@ -1751,6 +2030,238 @@
 
       function toFaDigits(s) {
         return String(s).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+      }
+
+      const JALALI_MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
+
+      function g2j(gy, gm, gd) {
+        const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+        const gy2 = gm > 2 ? gy + 1 : gy;
+        let days = 355666 + (365 * gy) + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) + gd + g_d_m[gm - 1];
+        let jy = -1595 + (33 * Math.floor(days / 12053));
+        days %= 12053;
+        jy += 4 * Math.floor(days / 1461);
+        days %= 1461;
+        if (days > 365) {
+          jy += Math.floor((days - 1) / 365);
+          days = (days - 1) % 365;
+        }
+        let jm, jd;
+        if (days < 186) {
+          jm = 1 + Math.floor(days / 31);
+          jd = 1 + (days % 31);
+        } else {
+          jm = 7 + Math.floor((days - 186) / 30);
+          jd = 1 + ((days - 186) % 30);
+        }
+        return [jy, jm, jd];
+      }
+
+      function parseIsoDate(str) {
+        if (!str) return null;
+        const s = String(str).trim();
+        const m = s.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+        if (m) return { y: Number(m[1]), mo: Number(m[2]), d: Number(m[3]) };
+        const m2 = s.match(/^(\d{1,2})[-/](\d{1,2})$/);
+        if (m2) {
+          const now = new Date();
+          return { y: now.getFullYear(), mo: Number(m2[1]), d: Number(m2[2]) };
+        }
+        return null;
+      }
+
+      function fmtJalali(str, withYear = false) {
+        if (!str) return "—";
+        const s = String(str).trim();
+        // Backend history API returns MM/DD already in Jalali (e.g. "10/09" = ۹ دی)
+        const mj = s.match(/^(\d{1,2})\/(\d{1,2})$/);
+        if (mj) {
+          const jm = Number(mj[1]);
+          const jd = Number(mj[2]);
+          if (jm >= 1 && jm <= 12 && jd >= 1 && jd <= 31) {
+            return `${toFaDigits(jd)} ${JALALI_MONTHS[jm - 1]}`;
+          }
+        }
+        // Full Jalali date YYYY/MM/DD where year < 1700
+        const mjFull = s.match(/^(\d{4})[/-](\d{1,2})[/-](\d{1,2})/);
+        if (mjFull && Number(mjFull[1]) < 1700) {
+          const jy = Number(mjFull[1]);
+          const jm = Number(mjFull[2]);
+          const jd = Number(mjFull[3]);
+          if (jm >= 1 && jm <= 12 && jd >= 1 && jd <= 31) {
+            return withYear
+              ? `${toFaDigits(jd)} ${JALALI_MONTHS[jm - 1]} ${toFaDigits(jy)}`
+              : `${toFaDigits(jd)} ${JALALI_MONTHS[jm - 1]}`;
+          }
+        }
+        // Gregorian ISO date YYYY-MM-DD (or MM-DD) -> convert to Jalali
+        const p = parseIsoDate(s);
+        if (!p || p.mo < 1 || p.mo > 12 || p.d < 1 || p.d > 31) return toFaDigits(s);
+        const [jy, jm, jd] = g2j(p.y, p.mo, p.d);
+        const dayStr = toFaDigits(jd);
+        const mName = JALALI_MONTHS[jm - 1] || "";
+        return withYear ? `${dayStr} ${mName} ${toFaDigits(jy)}` : `${dayStr} ${mName}`;
+      }
+
+      function fmtNaturalToman(n) {
+        const val = Number(n);
+        if (!Number.isFinite(val)) return "—";
+        const sign = val > 0 ? "+" : (val < 0 ? "−" : "");
+        const abs = Math.abs(val);
+        let core = "";
+        if (abs >= 1e9) {
+          const b = Math.floor(abs / 1e9);
+          const m = Math.round((abs % 1e9) / 1e8) * 100;
+          core = m >= 1000 ? `${toFaDigits(b + 1)} میلیارد` : (m > 0 ? `${toFaDigits(b)} میلیارد و ${toFaDigits(m)} میلیون` : `${toFaDigits(b)} میلیارد`);
+        } else if (abs >= 1e6) {
+          const m = Math.floor(abs / 1e6);
+          const k = Math.round((abs % 1e6) / 1e5) * 100;
+          core = k >= 1000 ? `${toFaDigits(m + 1)} میلیون` : (k > 0 ? `${toFaDigits(m)} میلیون و ${toFaDigits(k)} هزار` : `${toFaDigits(m)} میلیون`);
+        } else if (abs >= 1000) {
+          const k = Math.round(abs / 10000) * 10;
+          core = `${toFaDigits(k || Math.round(abs / 1000))} هزار`;
+        } else {
+          core = toFaDigits(Math.round(abs));
+        }
+        return sign ? `<span dir="rtl">${core} ${val > 0 ? "(سود)" : "(ضرر)"}</span>` : core;
+      }
+
+      function fmtCompactY(n, currency) {
+        const v = Number(n);
+        if (!Number.isFinite(v)) return "—";
+        if (currency === "USD") {
+          return "$" + toFaDigits(v.toLocaleString("en-US", { maximumFractionDigits: v >= 100 ? 0 : 1 }));
+        }
+        if (currency === "USDT") {
+          return toFaDigits(v.toLocaleString("en-US", { maximumFractionDigits: v >= 100 ? 0 : 1 }));
+        }
+        const av = Math.abs(v);
+        if (av >= 1e9) return toFaDigits((v / 1e9).toFixed(2).replace(/\.?0+$/, "")) + " م‌ر";
+        if (av >= 1e6) return toFaDigits((v / 1e6).toFixed(av >= 1e7 ? 1 : 2).replace(/\.?0+$/, "")) + " م";
+        if (av >= 1e3) return toFaDigits((v / 1e3).toFixed(av >= 1e5 ? 0 : 1).replace(/\.?0+$/, "")) + " ه";
+        return toFaDigits(Math.round(v));
+      }
+
+      function buildInteractiveLineChart({ container, points, getVal, getDate, currency, unitLabel, w = 360, h = 185 }) {
+        const padL = 56;
+        const padR = 14;
+        const padT = 14;
+        const padB = 28;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        const vals = points.map(getVal);
+        const minV = Math.min(...vals);
+        const maxV = Math.max(...vals);
+        const span = maxV - minV;
+        const pad = span * 0.14 || (Math.abs(maxV) * 0.02) || 1;
+        const lo = minV - pad;
+        const hi = maxV + pad;
+        const range = hi - lo || 1;
+
+        const coords = points.map((p, i) => {
+          const x = padL + (i / Math.max(1, points.length - 1)) * plotW;
+          const y = padT + plotH - ((getVal(p) - lo) / range) * plotH;
+          return [x, y];
+        });
+
+        // 4 clean horizontal gridlines & Y ticks
+        const yTicks = [0, 1, 2, 3].map(k => {
+          const val = hi - (k / 3) * range;
+          const y = padT + (k / 3) * plotH;
+          return { val, y };
+        });
+
+        // Non-overlapping X ticks (start, mid(s), end)
+        const xIndices = [];
+        if (points.length <= 3) {
+          for (let i = 0; i < points.length; i++) xIndices.push(i);
+        } else {
+          const stepCount = points.length <= 8 ? 3 : 4;
+          for (let k = 0; k < stepCount; k++) {
+            xIndices.push(Math.round((k / (stepCount - 1)) * (points.length - 1)));
+          }
+        }
+
+        const linePath = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
+        const areaPath = `${linePath} L${coords[coords.length - 1][0].toFixed(1)},${(padT + plotH).toFixed(1)} L${coords[0][0].toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+        const fmtFull = (v) => {
+          if (currency === "USD") return `<bdi dir="ltr" class="num">${fmtPrice(v, "USD")}</bdi>`;
+          if (currency === "USDT") return `<bdi dir="ltr" class="num">${toFaDigits(Number(v).toLocaleString("en-US", { maximumFractionDigits: 1 }))}</bdi> <bdi dir="ltr" class="en">USDT</bdi>`;
+          return `<bdi dir="ltr" class="num">${fmtInt(v)}</bdi> ${unitLabel || "تومان"}`;
+        };
+
+        const gridSvg = yTicks.map(t => `
+          <line class="chart-grid-line" x1="${padL}" y1="${t.y.toFixed(1)}" x2="${w - padR}" y2="${t.y.toFixed(1)}"></line>
+          <text class="chart-tick-y" x="${padL - 7}" y="${(t.y + 3.5).toFixed(1)}">${fmtCompactY(t.val, currency)}</text>
+        `).join("");
+
+        const xSvg = xIndices.map((idx, pos) => {
+          const anchor = pos === 0 ? "start" : (pos === xIndices.length - 1 ? "end" : "middle");
+          const x = coords[idx][0];
+          const label = fmtJalali(getDate(points[idx]), false);
+          return `<text class="chart-tick-x" style="text-anchor:${anchor};" x="${x.toFixed(1)}" y="${h - 7}">${label}</text>`;
+        }).join("");
+
+        const firstVal = vals[0];
+        const lastIdx = points.length - 1;
+
+        const barId = "hb-" + Math.random().toString(36).slice(2, 8);
+        const svgId = "sv-" + Math.random().toString(36).slice(2, 8);
+        const xLineId = "xl-" + Math.random().toString(36).slice(2, 8);
+        const dotId = "dt-" + Math.random().toString(36).slice(2, 8);
+
+        container.innerHTML = `
+          <div class="chart-hover-bar" id="${barId}">
+            <span>آخرین (${fmtJalali(getDate(points[lastIdx]), true)}): <strong>${fmtFull(vals[lastIdx])}</strong></span>
+            <span style="font-size:11px; opacity:0.8;">لمس روی نمودار</span>
+          </div>
+          <svg id="${svgId}" viewBox="0 0 ${w} ${h}" direction="ltr" style="direction:ltr;" role="img" aria-label="نمودار روند قیمت">
+            ${gridSvg}
+            <path d="${areaPath}" fill="var(--chart-fill)"></path>
+            <path d="${linePath}" fill="none" stroke="var(--chart-line)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></path>
+            ${xSvg}
+            <line id="${xLineId}" class="chart-crosshair" x1="${coords[lastIdx][0].toFixed(1)}" y1="${padT}" x2="${coords[lastIdx][0].toFixed(1)}" y2="${padT + plotH}" style="opacity:0;"></line>
+            <circle id="${dotId}" cx="${coords[lastIdx][0].toFixed(1)}" cy="${coords[lastIdx][1].toFixed(1)}" r="4.5" fill="var(--chart-line)" stroke="var(--card)" stroke-width="1.8"></circle>
+          </svg>
+        `;
+
+        const svgEl = container.querySelector("#" + svgId);
+        const barEl = container.querySelector("#" + barId);
+        const xLineEl = container.querySelector("#" + xLineId);
+        const dotEl = container.querySelector("#" + dotId);
+
+        const updateAt = (clientX) => {
+          const rect = svgEl.getBoundingClientRect();
+          if (!rect.width) return;
+          const svgX = ((clientX - rect.left) / rect.width) * w;
+          const frac = Math.max(0, Math.min(1, (svgX - padL) / plotW));
+          const idx = Math.round(frac * lastIdx);
+          const [cx, cy] = coords[idx];
+          const v = vals[idx];
+          const dPct = firstVal > 0 ? ((v - firstVal) / firstVal) * 100 : 0;
+          xLineEl.setAttribute("x1", cx.toFixed(1));
+          xLineEl.setAttribute("x2", cx.toFixed(1));
+          xLineEl.style.opacity = "1";
+          dotEl.setAttribute("cx", cx.toFixed(1));
+          dotEl.setAttribute("cy", cy.toFixed(1));
+          barEl.innerHTML = `
+            <span>${fmtJalali(getDate(points[idx]), true)}: <strong>${fmtFull(v)}</strong></span>
+            <span class="badge ${badgeClass(dPct)}">${fmtPct(dPct)}</span>
+          `;
+        };
+
+        const handlePointer = (e) => {
+          const pt = e.touches && e.touches[0] ? e.touches[0] : e;
+          if (pt && typeof pt.clientX === "number") updateAt(pt.clientX);
+        };
+        svgEl.addEventListener("pointerdown", handlePointer);
+        svgEl.addEventListener("pointermove", (e) => {
+          if (e.buttons > 0 || e.pointerType === "mouse") handlePointer(e);
+        });
+        svgEl.addEventListener("touchstart", handlePointer, { passive: true });
+        svgEl.addEventListener("touchmove", handlePointer, { passive: true });
       }
 
       function fmtInt(n) {
@@ -1838,14 +2349,18 @@
       function applyAvgToggle() {
         const card = document.getElementById("portfolio-card");
         const btn = document.getElementById("toggle-avg-btn");
-        card.classList.toggle("show-avg", showAvgInputs);
-        btn.classList.toggle("active", showAvgInputs);
+        if (card) card.classList.remove("show-avg");
+        if (btn) btn.style.display = "none";
       }
 
       document.getElementById("toggle-avg-btn").addEventListener("click", () => {
         showAvgInputs = !showAvgInputs;
         sessionStorage.setItem("show_avg_inputs", showAvgInputs ? "1" : "0");
         applyAvgToggle();
+        if (showAvgInputs) {
+          const hg = document.getElementById("hold-grid");
+          if (hg) hg.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       });
 
       function renderDonut(groupTotals, total) {
@@ -1891,15 +2406,51 @@
           });
       }
 
-      function saveSnapshotIfNeeded(totalTmn, totalUsdt) {
+      function getChangePctById(id) {
+        if (!currentData) return 0;
+        if (id === "usdt") {
+          const us = (currentData.usdt || []).map(x => Number(x.change_pct || 0));
+          return us.length ? us.reduce((a, b) => a + b, 0) / us.length : 0;
+        }
+        if (id === "usd") {
+          const fx = (currentData.fx_global || []).find(x => x.id === "usd");
+          return fx ? Number(fx.change_pct || 0) : 0;
+        }
+        const gc = (currentData.gold_coins || []).find(x => x.id === id);
+        if (gc) return Number(gc.change_pct || 0);
+        const gf = (currentData.gold_funds || []).find(x => x.id === id);
+        if (gf) return Number(gf.change_pct || 0);
+        const gb = (currentData.gold_bars || []).find(x => x.id === id);
+        if (gb) return Number(gb.change_pct || 0);
+        return 0;
+      }
+
+      function buildCurrentItemsSnapshot() {
+        const items = {};
+        HOLDINGS.forEach(h => {
+          const inp = document.getElementById(h.key);
+          const amt = inp ? parseNum(inp.value) : NaN;
+          const unitPrice = getPriceById(h.id);
+          if (Number.isFinite(amt) && amt > 0 && unitPrice > 0) {
+            items[h.id] = { qty: Number(amt.toFixed(6)), price: Math.round(unitPrice), val: Math.round(amt * unitPrice) };
+          }
+        });
+        return items;
+      }
+
+      function saveSnapshotIfNeeded(totalTmn, totalUsdt, itemsMap) {
         if (!totalTmn || totalTmn <= 0) return;
-        const key = `${Math.round(totalTmn / 1000)}`;
+        const key = `${Math.round(totalTmn / 1000)}-${Object.keys(itemsMap || {}).length}`;
         if (key === snapshotSavedKey) return;
         snapshotSavedKey = key;
         fetch("api/snapshot", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ total_tmn: Math.round(totalTmn), total_usdt: Number(totalUsdt.toFixed(1)) }),
+          body: JSON.stringify({
+            total_tmn: Math.round(totalTmn),
+            total_usdt: Number(totalUsdt.toFixed(1)),
+            items: itemsMap || {},
+          }),
         })
           .then(r => (r.ok ? r.json() : null))
           .then(d => {
@@ -1910,6 +2461,86 @@
             }
           })
           .catch(() => {});
+      }
+
+      function buildPortfolioAnalysisHtml() {
+        if (!snapshots || snapshots.length < 2) return "";
+        const prev = snapshots[snapshots.length - 2];
+        const curr = snapshots[snapshots.length - 1];
+        const totalDiff = Number(curr.total_tmn || 0) - Number(prev.total_tmn || 0);
+        const totalPct = prev.total_tmn > 0 ? (totalDiff / prev.total_tmn) * 100 : 0;
+        const dirWord = totalDiff > 0 ? "رشد" : (totalDiff < 0 ? "افت" : "ثابت");
+
+        let rows = [];
+        let modeNote = "";
+        const curItems = buildCurrentItemsSnapshot();
+        const hasPrevItems = prev && prev.items && Object.keys(prev.items).length > 0;
+
+        if (hasPrevItems) {
+          modeNote = `نسبت به ${fmtJalali(prev.date, false)}`;
+          const ids = new Set([...Object.keys(prev.items), ...Object.keys(curItems)]);
+          ids.forEach(id => {
+            const h = HOLDINGS.find(x => x.id === id);
+            if (!h) return;
+            const pItem = prev.items[id] || { qty: 0, price: 0, val: 0 };
+            const cItem = curItems[id] || { qty: 0, price: 0, val: 0 };
+            const valDiff = cItem.val - pItem.val;
+            if (Math.abs(valDiff) < 1000) return;
+            const pricePct = pItem.price > 0 && cItem.price > 0 ? ((cItem.price - pItem.price) / pItem.price) * 100 : 0;
+            const qtyDiff = cItem.qty - pItem.qty;
+            let reason = "";
+            if (Math.abs(qtyDiff) > 0.0001 && Math.abs(pricePct) < 0.05) {
+              reason = qtyDiff > 0 ? "افزایش تعداد" : "کاهش تعداد";
+            } else if (Math.abs(qtyDiff) > 0.0001) {
+              reason = `${fmtPct(pricePct)} قیمت + تغییر تعداد`;
+            } else {
+              reason = fmtPct(pricePct);
+            }
+            rows.push({ name: h.label.split("(")[0].trim(), valDiff, reason });
+          });
+        } else {
+          modeNote = "بر اساس تغییر ۲۴ ساعته";
+          Object.entries(curItems).forEach(([id, cItem]) => {
+            const h = HOLDINGS.find(x => x.id === id);
+            if (!h) return;
+            const pct = getChangePctById(id);
+            if (Math.abs(pct) < 0.01) return;
+            const approxPrevVal = cItem.val / (1 + pct / 100);
+            const valDiff = cItem.val - approxPrevVal;
+            rows.push({ name: h.label.split("(")[0].trim(), valDiff, reason: fmtPct(pct) });
+          });
+        }
+
+        rows.sort((a, b) => Math.abs(b.valDiff) - Math.abs(a.valDiff));
+        if (!rows.length) return "";
+
+        const lead = rows[0];
+        const leadCls = lead.valDiff >= 0 ? "hold-pnl-up" : "hold-pnl-down";
+        const itemsHtml = rows.slice(0, 5).map(r => {
+          const cls = r.valDiff >= 0 ? "hold-pnl-up" : "hold-pnl-down";
+          return `
+            <div class="port-analysis-row">
+              <span style="color:var(--text);"><strong>${r.name}</strong> <span style="color:var(--quiet); font-size:11px;">(${r.reason})</span></span>
+              <span class="${cls}" style="font-weight:700; white-space:nowrap;">${fmtNaturalToman(r.valDiff)}</span>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <details class="port-analysis-details">
+            <summary class="port-analysis-summary">
+              <div class="port-analysis-top">
+                <span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">بیشترین اثر: <strong style="color:var(--text);">${lead.name}</strong></span>
+                <span class="port-analysis-pill">جزئیات ▾</span>
+              </div>
+              <div class="port-analysis-lead ${leadCls}">${fmtNaturalToman(lead.valDiff)} تومان</div>
+            </summary>
+            <div style="font-size:11px; color:var(--quiet); margin-top:6px;">تغییر حدودی به تومان (${modeNote})</div>
+            <div class="port-analysis-list">
+              ${itemsHtml}
+            </div>
+          </details>
+        `;
       }
 
       function renderPortfolioChart() {
@@ -1926,43 +2557,35 @@
         if (snapshots.length === 1) {
           const s = snapshots[0];
           const v = portChartMode === "usdt" ? `${toFaDigits(Number(s.total_usdt || 0).toFixed(1))} USDT` : `${fmtInt(s.total_tmn)} تومان`;
-          body.innerHTML = `<div style="font-size:12.5px; color:var(--quiet); padding:8px 0;">نقطهٔ شروع امروز (<bdi dir="ltr" class="num">${toFaDigits(s.date.slice(5))}</bdi>): <strong style="color:var(--text);"><bdi dir="ltr" class="num">${v}</bdi></strong> — از فردا نمودار خطی روند رسم میشه.</div>`;
+          body.innerHTML = `<div style="font-size:12.5px; color:var(--quiet); padding:8px 0;">نقطهٔ شروع امروز (${fmtJalali(s.date, true)}): <strong style="color:var(--text);"><bdi dir="ltr" class="num">${v}</bdi></strong> — از فردا نمودار خطی روند رسم میشه.</div>`;
           return;
         }
         const vals = snapshots.map(s => Number(s[key] || 0));
         const minV = Math.min(...vals);
         const maxV = Math.max(...vals);
-        const pad = (maxV - minV) * 0.14 || (maxV * 0.02) || 1;
-        const lo = minV - pad;
-        const hi = maxV + pad;
-        const w = 320, h = 95;
-        const coords = snapshots.map((s, i) => {
-          const x = (i / Math.max(1, snapshots.length - 1)) * w;
-          const y = h - ((Number(s[key] || 0) - lo) / (hi - lo)) * h;
-          return [x, y];
-        });
-        const linePath = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
-        const areaPath = `${linePath} L${w},${h} L0,${h} Z`;
         const firstVal = vals[0];
         const lastVal = vals[vals.length - 1];
         const chg = firstVal > 0 ? ((lastVal - firstVal) / firstVal) * 100 : 0;
         const unit = portChartMode === "usdt" ? "USDT" : "تومان";
         const fmtV = (v) => portChartMode === "usdt" ? toFaDigits(Number(v).toFixed(1)) : fmtInt(v);
         body.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--quiet); margin-bottom:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--quiet); margin-bottom:6px; flex-wrap:wrap; gap:6px;">
             <span>کف: <bdi dir="ltr" class="num">${fmtV(minV)}</bdi> · سقف: <bdi dir="ltr" class="num">${fmtV(maxV)}</bdi> ${unit}</span>
             <span class="badge ${badgeClass(chg)}">${fmtPct(chg)}</span>
           </div>
-          <svg class="port-chart-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
-            <path d="${areaPath}" fill="var(--chart-fill)"></path>
-            <path d="${linePath}" fill="none" stroke="var(--chart-line)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></path>
-            <circle cx="${coords[coords.length - 1][0]}" cy="${coords[coords.length - 1][1]}" r="3.6" fill="var(--chart-line)"></circle>
-          </svg>
-          <div class="chart-axis" style="margin-top:4px;">
-            <span>${toFaDigits(snapshots[0].date.slice(5))}</span>
-            <span>${toFaDigits(snapshots[snapshots.length - 1].date.slice(5))}</span>
-          </div>
+          <div id="port-chart-interactive"></div>
+          ${buildPortfolioAnalysisHtml()}
         `;
+        buildInteractiveLineChart({
+          container: body.querySelector("#port-chart-interactive"),
+          points: snapshots,
+          getVal: (s) => Number(s[key] || 0),
+          getDate: (s) => s.date,
+          currency: portChartMode === "usdt" ? "USDT" : "IRT",
+          unitLabel: "تومان",
+          w: 360,
+          h: 168,
+        });
       }
 
       document.getElementById("pchart-tmn-btn").addEventListener("click", () => { portChartMode = "tmn"; renderPortfolioChart(); });
@@ -1979,13 +2602,13 @@
           const pct = (diff / costTotal) * 100;
           const cls = badgeClass(diff);
           const sign = diff > 0 ? "+" : "";
-          const usdtDiff = usdtAvg > 0 ? (diff / usdtAvg) : 0;
-          const usdtPart = usdtAvg > 0 ? ` (<bdi dir="ltr" class="num">${sign}${toFaDigits(usdtDiff.toFixed(1))}</bdi> <bdi dir="ltr" class="en">USDT</bdi>)` : "";
+          const usdtDiff = usdtAvg > 0 ? Math.round(diff / usdtAvg) : 0;
+          const usdtPart = usdtAvg > 0 ? ` · معادل <bdi dir="ltr" class="num">${sign}${toFaDigits(usdtDiff)}</bdi> تتر` : "";
           pills.push(`
             <div class="pnl-pill">
-              <span>سود/زیان کل:</span>
+              <span>سود/زیان واقعی:</span>
               <span class="badge ${cls}">${fmtPct(pct)}</span>
-              <span class="${diff >= 0 ? "hold-pnl-up" : "hold-pnl-down"}"><bdi dir="ltr" class="num">${sign}${fmtInt(diff)}</bdi> تومان${usdtPart}</span>
+              <span class="${diff >= 0 ? "hold-pnl-up" : "hold-pnl-down"}"><strong>${fmtNaturalToman(diff)} تومان</strong>${usdtPart}</span>
             </div>
           `);
         }
@@ -1996,12 +2619,11 @@
             const diff = totalTmn - prev.total_tmn;
             const pct = (diff / prev.total_tmn) * 100;
             const cls = badgeClass(diff);
-            const sign = diff > 0 ? "+" : "";
             pills.push(`
               <div class="pnl-pill">
-                <span>نسبت به ثبت قبلی (<bdi dir="ltr" class="num">${toFaDigits(prev.date.slice(5))}</bdi>):</span>
+                <span>نسبت به ثبت قبلی (${fmtJalali(prev.date, false)}):</span>
                 <span class="badge ${cls}">${fmtPct(pct)}</span>
-                <span><bdi dir="ltr" class="num">${sign}${fmtInt(diff)}</bdi> تومان</span>
+                <span><strong>${fmtNaturalToman(diff)} تومان</strong></span>
               </div>
             `);
           }
@@ -2058,7 +2680,7 @@
         renderPnlStrip(costTotal, trackedCurrent, total, usdtAvg);
         renderPortfolioChart();
         renderDonut(groupTotals, total);
-        if (total > 0) saveSnapshotIfNeeded(total, eq);
+        if (total > 0) saveSnapshotIfNeeded(total, eq, buildCurrentItemsSnapshot());
       }
 
       function renderCompare() {
@@ -2229,39 +2851,23 @@
         const vals = pts.map(p => p.c);
         const minV = Math.min(...vals);
         const maxV = Math.max(...vals);
-        const pad = (maxV - minV) * 0.12 || 1;
-        const lo = minV - pad;
-        const hi = maxV + pad;
-        const w = 320, h = 120;
-
-        const coords = pts.map((p, i) => {
-          const x = (i / Math.max(1, pts.length - 1)) * w;
-          const y = h - ((p.c - lo) / (hi - lo)) * h;
-          return [x, y];
-        });
-        const linePath = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
-        const areaPath = `${linePath} L${w},${h} L0,${h} Z`;
-
         const chg = activeChart.range === 7 ? activeChart.data.chg_7d : activeChart.data.chg_30d;
-        const last = pts[pts.length - 1];
-        const first = pts[0];
 
         statsEl.innerHTML = `
           <span>کف: <bdi dir="ltr" class="num">${fmtPrice(minV, activeChart.currency)}</bdi> · سقف: <bdi dir="ltr" class="num">${fmtPrice(maxV, activeChart.currency)}</bdi></span>
           <span class="badge ${badgeClass(chg)}">${fmtPct(chg)}</span>
         `;
 
-        box.innerHTML = `
-          <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
-            <path d="${areaPath}" fill="var(--chart-fill)"></path>
-            <path d="${linePath}" fill="none" stroke="var(--chart-line)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></path>
-            <circle cx="${coords[coords.length - 1][0]}" cy="${coords[coords.length - 1][1]}" r="3.6" fill="var(--chart-line)"></circle>
-          </svg>
-          <div class="chart-axis">
-            <span>${toFaDigits(first.d)}</span>
-            <span>${toFaDigits(last.d)}</span>
-          </div>
-        `;
+        buildInteractiveLineChart({
+          container: box,
+          points: pts,
+          getVal: (p) => Number(p.c || 0),
+          getDate: (p) => p.d,
+          currency: activeChart.currency || "IRT",
+          unitLabel: activeChart.currency === "USD" ? "دلار" : "تومان",
+          w: 360,
+          h: 190,
+        });
       }
 
       async function openChart(symbol, name, currency) {
@@ -2466,7 +3072,7 @@
               <span style="color:var(--quiet); margin-right:6px;">
                 <bdi dir="ltr" class="num">${toFaDigits(t.qty)}</bdi> × <bdi dir="ltr" class="num">${fmtInt(t.unit_price)}</bdi>${feeTxt}
               </span>
-              <span class="tap-hint" style="margin-right:6px;"><bdi dir="ltr" class="num">${toFaDigits((t.date || "").slice(5))}</bdi></span>
+              <span class="tap-hint" style="margin-right:6px;">${fmtJalali(t.date, false)}</span>
             </div>
             <button type="button" class="alert-del" data-tid="${t.id}">حذف</button>
           `;
@@ -2511,11 +3117,278 @@
           .catch(() => { msg.textContent = "خطا در ارتباط."; });
       });
 
+      function applyTab(tab) {
+        const valid = ["market", "portfolio", "tools"].includes(tab) ? tab : "market";
+        document.querySelectorAll("[data-tab-btn]").forEach(btn => {
+          const isActive = btn.getAttribute("data-tab-btn") === valid;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-selected", isActive ? "true" : "false");
+        });
+        document.querySelectorAll("section[data-tab]").forEach(sec => {
+          const match = sec.getAttribute("data-tab") === valid;
+          sec.classList.toggle("tab-hidden", !match);
+        });
+        try { sessionStorage.setItem("mb_active_tab", valid); } catch (_) {}
+        if (valid === "portfolio") {
+          updatePortfolioTotals();
+          updateSim();
+        }
+      }
+
+      document.querySelectorAll("[data-tab-btn]").forEach(btn => {
+        btn.addEventListener("click", () => applyTab(btn.getAttribute("data-tab-btn")));
+      });
+
+      function renderValGlance(data) {
+        const grid = document.getElementById("val-glance-grid");
+        if (!grid || !data) return;
+
+        // Collect all comparable assets by % gap from intrinsic value (bubble_pct / usdt_usd_diff_pct)
+        const candidates = [];
+        (data.gold_funds || []).forEach(f => {
+          const b = Number(f.bubble_pct);
+          if (Number.isFinite(b)) candidates.push({ name: f.name, pct: b, kind: "صندوق" });
+        });
+        (data.gold_coins || []).forEach(g => {
+          const b = Number(g.bubble_pct);
+          if (Number.isFinite(b)) candidates.push({ name: g.name, pct: b, kind: "سکه" });
+        });
+        if (typeof data.usdt_usd_diff_pct === "number") {
+          candidates.push({ name: "تتر (نسبت به دلار آزاد)", pct: data.usdt_usd_diff_pct, kind: "تتر" });
+        }
+
+        // Gold 18k vs global theoretical price: (ounce_usd * usd_free * 0.75) / 31.1034768
+        let gold18DiffPct = null;
+        const ounceObj = (data.fx_global || []).find(x => x.id === "ounce" || x.symbol === "XAU_USD" || (x.currency === "USD" && String(x.name || "").includes("اونس")));
+        const g18Obj = (data.gold_coins || []).find(g => g.id === "gold_18" || g.symbol === "IR_GOLD_18K" || String(g.name || "").includes("۱۸"));
+        const usdFree = Number(data.usd_price) || 0;
+        if (ounceObj && g18Obj && usdFree > 0 && Number(ounceObj.price) > 0 && Number(g18Obj.price) > 0) {
+          const theoretical18 = (Number(ounceObj.price) * usdFree * 0.75) / 31.1034768;
+          if (theoretical18 > 0) {
+            gold18DiffPct = ((Number(g18Obj.price) - theoretical18) / theoretical18) * 100;
+            candidates.push({ name: "طلای ۱۸ عیار (نسبت به جهانی)", pct: gold18DiffPct, kind: "طلا" });
+          }
+        }
+
+        const tiles = [];
+
+        if (candidates.length >= 2) {
+          const sorted = [...candidates].sort((a, b) => a.pct - b.pct);
+          const cheapest = sorted[0];
+          const priciest = sorted[sorted.length - 1];
+          const cheapNote = cheapest.pct < 0 ? `${toFaDigits(Math.abs(cheapest.pct).toFixed(1))}٪ ارزون‌تر از ارزش واقعی` : `کمترین حباب (${fmtPct(cheapest.pct)})`;
+          const priceNote = priciest.pct > 0 ? `${toFaDigits(priciest.pct.toFixed(1))}٪ بالاتر از ارزش واقعی` : fmtPct(priciest.pct);
+
+          tiles.push(`
+            <div class="val-tile" style="grid-column: 1 / -1; background: rgba(22, 163, 74, 0.10);">
+              <div class="val-tile-top">
+                <span style="color:var(--up); font-weight:700;">ارزون‌ترین الان</span>
+                <span class="badge up">${cheapNote}</span>
+              </div>
+              <div class="val-tile-val" style="color:var(--text);">${cheapest.name}</div>
+            </div>
+            <div class="val-tile" style="grid-column: 1 / -1; background: rgba(220, 38, 38, 0.08);">
+              <div class="val-tile-top">
+                <span style="color:var(--down); font-weight:700;">گرون‌ترین الان</span>
+                <span class="badge down">${priceNote}</span>
+              </div>
+              <div class="val-tile-val" style="color:var(--text);">${priciest.name}</div>
+            </div>
+          `);
+        }
+
+        // 1. USDT vs Dollar
+        if (typeof data.usdt_usd_diff_pct === "number") {
+          const pct = data.usdt_usd_diff_pct;
+          const label = pct <= 0.5 ? "مناسب خرید" : (pct <= 2.2 ? "نرمال" : "کمی گرون");
+          const cls = pct <= 0.5 ? "up" : (pct <= 2.2 ? "flat" : "down");
+          tiles.push(`
+            <div class="val-tile">
+              <div class="val-tile-top">
+                <span>تتر به دلار آزاد</span>
+                <span class="badge ${cls}">${label}</span>
+              </div>
+              <div class="val-tile-val"><bdi dir="ltr" class="num">${fmtPct(pct)}</bdi></div>
+            </div>
+          `);
+        }
+
+        // 2. Emami Coin Bubble
+        const emami = (data.gold_coins || []).find(g => g.id === "sekkeh_emami");
+        if (emami && typeof emami.bubble_pct === "number") {
+          const b = emami.bubble_pct;
+          const label = b <= 8 ? "حباب کم" : (b <= 16 ? "متوسط" : "حباب بالا");
+          const cls = b <= 8 ? "up" : (b <= 16 ? "flat" : "down");
+          tiles.push(`
+            <div class="val-tile">
+              <div class="val-tile-top">
+                <span>حباب سکه امامی</span>
+                <span class="badge ${cls}">${label}</span>
+              </div>
+              <div class="val-tile-val"><bdi dir="ltr" class="num">${fmtPct(b)}</bdi></div>
+            </div>
+          `);
+        }
+
+        // 3. Gold Funds Avg Bubble vs NAV (fixed key: gold_funds + bubble_pct)
+        const fundBubbles = (data.gold_funds || []).map(f => Number(f.bubble_pct)).filter(v => Number.isFinite(v));
+        if (fundBubbles.length > 0) {
+          const avg = fundBubbles.reduce((a, b) => a + b, 0) / fundBubbles.length;
+          const label = avg <= -0.2 ? "زیر ارزش ذاتی" : (avg <= 1.0 ? "منصفانه" : "کمی گرون");
+          const cls = avg <= -0.2 ? "up" : (avg <= 1.0 ? "flat" : "down");
+          tiles.push(`
+            <div class="val-tile">
+              <div class="val-tile-top">
+                <span>میانگین صندوق‌ها به NAV</span>
+                <span class="badge ${cls}">${label}</span>
+              </div>
+              <div class="val-tile-val"><bdi dir="ltr" class="num">${fmtPct(avg)}</bdi></div>
+            </div>
+          `);
+        }
+
+        // 4. Gold 18k vs Global Spot
+        if (gold18DiffPct !== null && Number.isFinite(gold18DiffPct)) {
+          const label = gold18DiffPct <= 0.5 ? "مناسب خرید" : (gold18DiffPct <= 3.0 ? "نرمال" : "کمی گرون");
+          const cls = gold18DiffPct <= 0.5 ? "up" : (gold18DiffPct <= 3.0 ? "flat" : "down");
+          tiles.push(`
+            <div class="val-tile">
+              <div class="val-tile-top">
+                <span>طلای ۱۸ به جهانی</span>
+                <span class="badge ${cls}">${label}</span>
+              </div>
+              <div class="val-tile-val"><bdi dir="ltr" class="num">${fmtPct(gold18DiffPct)}</bdi></div>
+            </div>
+          `);
+        }
+
+        if (tiles.length) {
+          grid.innerHTML = tiles.join("");
+        } else {
+          grid.innerHTML = `<div class="empty-msg">دادهٔ مقایسه فعلاً در دسترس نیست.</div>`;
+        }
+      }
+
+      function populateSimSelects() {
+        const fromSel = document.getElementById("sim-from");
+        const toSel = document.getElementById("sim-to");
+        if (!fromSel || !toSel || fromSel.options.length > 0) return;
+        const cleanLabel = (lbl) => String(lbl || "").replace(/\s*\([^)]*\)\s*/g, "").trim();
+        HOLDINGS.forEach(h => {
+          const o1 = document.createElement("option");
+          o1.value = h.id;
+          o1.textContent = cleanLabel(h.label);
+          fromSel.appendChild(o1);
+          const o2 = document.createElement("option");
+          o2.value = h.id;
+          o2.textContent = cleanLabel(h.label);
+          toSel.appendChild(o2);
+        });
+        fromSel.value = "usdt";
+        toSel.value = "fund_ayar";
+        fromSel.addEventListener("change", updateSim);
+        toSel.addEventListener("change", updateSim);
+        const amtEl = document.getElementById("sim-amount");
+        if (amtEl) amtEl.addEventListener("input", updateSim);
+        document.querySelectorAll("[data-sim-amt]").forEach(chip => {
+          chip.addEventListener("click", () => {
+            if (amtEl) amtEl.value = chip.getAttribute("data-sim-amt");
+            updateSim();
+          });
+        });
+      }
+
+      function updateSim() {
+        const box = document.getElementById("sim-result");
+        const fromSel = document.getElementById("sim-from");
+        const toSel = document.getElementById("sim-to");
+        const amtEl = document.getElementById("sim-amount");
+        if (!box || !fromSel || !toSel || !amtEl || !currentData) return;
+
+        const fromId = fromSel.value;
+        const toId = toSel.value;
+        const amtTmn = parseNum(amtEl.value) * 1e6;
+        if (fromId === toId) {
+          box.innerHTML = `<div style="color:var(--warn);">دو دارایی متفاوت انتخاب کن تا جابه‌جایی شبیه‌سازی بشه.</div>`;
+          return;
+        }
+        if (!(amtTmn > 0)) {
+          box.innerHTML = `<div style="color:var(--quiet);">یه مبلغ به میلیون تومان وارد کن (مثلاً ۵۰).</div>`;
+          return;
+        }
+
+        const values = {};
+        let total = 0;
+        const priceMap = {};
+        HOLDINGS.forEach(h => {
+          const inp = document.getElementById(h.key);
+          const qty = inp ? (parseNum(inp.value) || 0) : 0;
+          const unitPrice = Number(getPriceById(h.id)) || 0;
+          priceMap[h.id] = unitPrice;
+          const v = qty * unitPrice;
+          values[h.id] = v;
+          total += v;
+        });
+
+        const fromDef = HOLDINGS.find(h => h.id === fromId);
+        const toDef = HOLDINGS.find(h => h.id === toId);
+        const cleanLabel = (lbl) => String(lbl || "").replace(/\s*\([^)]*\)\s*/g, "").trim();
+        const fromName = cleanLabel(fromDef?.label || fromId);
+        const toName = cleanLabel(toDef?.label || toId);
+
+        if (total <= 0) {
+          box.innerHTML = `<div style="color:var(--quiet);">اول موجودی سبدت رو وارد کن تا درصد قبل و بعد رو نشون بدم.</div>`;
+          return;
+        }
+
+        const fromBefore = values[fromId] || 0;
+        const toBefore = values[toId] || 0;
+        const warn = amtTmn > fromBefore
+          ? `<div style="color:var(--warn); font-size:11.5px;">توجه: این مبلغ از موجودی فعلی ${fromName} (${fmtNaturalToman(fromBefore)} تومان) بیشتره.</div>`
+          : "";
+        const actualMove = Math.min(amtTmn, fromBefore);
+        const fromAfter = Math.max(0, fromBefore - actualMove);
+        const toAfter = toBefore + actualMove;
+
+        const pct = (v) => total > 0 ? (v / total) * 100 : 0;
+        const fUnit = priceMap[fromId] > 0 ? (actualMove / priceMap[fromId]) : 0;
+        const tUnit = priceMap[toId] > 0 ? (actualMove / priceMap[toId]) : 0;
+        const fmtU = (u) => toFaDigits(u.toLocaleString("en-US", { maximumFractionDigits: u < 10 ? 3 : 1 }));
+
+        box.innerHTML = `
+          ${warn}
+          <div style="font-size:12px; color:var(--quiet);">حدود <strong style="color:var(--text);">${fmtU(fUnit)}</strong> واحد ${fromName} می‌دی و <strong style="color:var(--text);">${fmtU(tUnit)}</strong> واحد ${toName} می‌گیری.</div>
+          <div class="sim-bar-row">
+            <div class="sim-bar-labels">
+              <strong>${fromName}</strong>
+              <span><bdi dir="ltr" class="num">${toFaDigits(pct(fromBefore).toFixed(1))}%</bdi> ← <bdi dir="ltr" class="num">${toFaDigits(pct(fromAfter).toFixed(1))}%</bdi></span>
+            </div>
+            <div class="sim-bar-track"><div class="sim-bar-fill" style="width:${Math.min(100, pct(fromAfter)).toFixed(1)}%; background:var(--down);"></div></div>
+          </div>
+          <div class="sim-bar-row">
+            <div class="sim-bar-labels">
+              <strong>${toName}</strong>
+              <span><bdi dir="ltr" class="num">${toFaDigits(pct(toBefore).toFixed(1))}%</bdi> ← <bdi dir="ltr" class="num">${toFaDigits(pct(toAfter).toFixed(1))}%</bdi></span>
+            </div>
+            <div class="sim-bar-track"><div class="sim-bar-fill" style="width:${Math.min(100, pct(toAfter)).toFixed(1)}%; background:var(--up);"></div></div>
+          </div>
+        `;
+      }
+
       function render(data) {
         if (!data) return;
         currentData = data;
         if (Array.isArray(data.snapshots)) snapshots = data.snapshots;
         if (Array.isArray(data.trades)) trades = data.trades;
+        renderValGlance(data);
+        populateSimSelects();
+        updateSim();
+        if (!window._mbTabsInitialized) {
+          window._mbTabsInitialized = true;
+          let initialTab = "market";
+          try { initialTab = sessionStorage.getItem("mb_active_tab") || "market"; } catch (_) {}
+          applyTab(initialTab);
+        }
 
         // FX & Global
         const fxGrid = document.getElementById("fx-grid");
@@ -2691,7 +3564,7 @@
           if (item.change_pct !== null && item.change_pct !== undefined) {
             const c = Number(item.change_pct);
             const cCls = c > 0.05 ? "up" : (c < -0.05 ? "down" : "flat");
-            const refLabel = item.change_ref_date ? `نسبت به ${toFaDigits(item.change_ref_date.slice(5))}` : "تغییر روزانه";
+            const refLabel = item.change_ref_date ? `نسبت به ${fmtJalali(item.change_ref_date, false)}` : "تغییر روزانه";
             chgHtml = `
               <div class="fund-nav-line">
                 <span>${refLabel}</span>

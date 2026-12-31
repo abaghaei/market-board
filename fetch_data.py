@@ -283,7 +283,7 @@ def _fetch_tala_parsian():
     return {
         "id": "fund_tala",
         "symbol": "TSETMC_TALA",
-        "name": "صندوق طلا (س. کالای پارسیان)",
+        "name": "صندوق طلا",
         "unit": "هر واحد",
         "currency": "IRT",
         "price": toman,
@@ -481,6 +481,14 @@ def main():
                 elif f.get("price"):
                     f["bubble_pct"] = round(((f["price"] - ni["nav"]) / ni["nav"]) * 100.0, 2)
                 f["nav_source"] = "soodino"
+                # Guard against corrupted/stale upstream fund prices (>12% away from real NAV)
+                cur_p = f.get("price") or 0
+                nav_v = float(ni["nav"])
+                bp_v = float(f.get("bubble_pct") or 0.0)
+                if nav_v > 0 and (cur_p <= 0 or abs(cur_p - nav_v) / nav_v > 0.12):
+                    f["price"] = round(nav_v * (1.0 + bp_v / 100.0))
+                    f["price_source"] = "soodino_nav"
+                    f["source"] = "soodino"
 
     usdt_list = [usdt_map[k] for k in ("nobitex", "bitpin", "wallex") if k in usdt_map]
     prices = [x["price"] for x in usdt_list if x.get("price")]
