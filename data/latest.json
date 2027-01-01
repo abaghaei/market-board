@@ -1,6 +1,6 @@
 {
-  "checked_at": "04:51",
-  "updated_iso": "2027-01-01T04:51:22.720867+03:30",
+  "checked_at": "05:21",
+  "updated_iso": "2027-01-01T05:21:22.730816+03:30",
   "usdt": [
     {
       "id": "nobitex",
@@ -10,7 +10,7 @@
       "low": 301305,
       "high": 304994,
       "change_pct": 0.31,
-      "ts": "04:51",
+      "ts": "05:21",
       "stale": false
     },
     {
@@ -21,7 +21,7 @@
       "low": 300647,
       "high": 304076,
       "change_pct": 0.76,
-      "ts": "04:51",
+      "ts": "05:21",
       "stale": false
     },
     {
@@ -32,7 +32,7 @@
       "low": 300000,
       "high": 305199,
       "change_pct": 0.33,
-      "ts": "04:51",
+      "ts": "05:21",
       "stale": false
     }
   ],
@@ -57,22 +57,22 @@
     {
       "id": "emami",
       "name": "سکه امامی",
-      "implied_usd": 303044,
-      "diff_vs_usd_pct": 1.42,
+      "implied_usd": 305062,
+      "diff_vs_usd_pct": 2.1,
       "note": "وزن خالص ۷.۳۲۲ گرم"
     },
     {
       "id": "half",
       "name": "نیم سکه",
-      "implied_usd": 313371,
-      "diff_vs_usd_pct": 4.88,
+      "implied_usd": 313680,
+      "diff_vs_usd_pct": 4.98,
       "note": "وزن خالص ۳.۶۶۱ گرم"
     },
     {
       "id": "quarter",
       "name": "ربع سکه",
-      "implied_usd": 344709,
-      "diff_vs_usd_pct": 15.36,
+      "implied_usd": 346608,
+      "diff_vs_usd_pct": 16.0,
       "note": "وزن خالص ۱.۸۳۱ گرم"
     },
     {
@@ -138,15 +138,15 @@
       "name": "سکه امامی",
       "unit": "هر عدد",
       "currency": "IRT",
-      "price": 255300000,
-      "low": 255300000,
+      "price": 257000000,
+      "low": 255640000,
       "high": 258310000,
-      "change_pct": -0.15,
+      "change_pct": 0.51,
       "bubble": 6353000,
-      "bubble_pct": 2.6,
-      "source": "talair",
-      "jalali": "1405/10/10 20:49:44",
-      "time": "20:49",
+      "bubble_pct": 2.5,
+      "source": "alanchand",
+      "jalali": "1405/10/10 17:05:55",
+      "time": "17:05",
       "stale": false
     },
     {
@@ -155,15 +155,15 @@
       "name": "نیم سکه",
       "unit": "هر عدد",
       "currency": "IRT",
-      "price": 132000000,
-      "low": 132000000,
+      "price": 132130000,
+      "low": 132130000,
       "high": 133150000,
-      "change_pct": -0.1,
+      "change_pct": 0.0,
       "bubble": 7512000,
       "bubble_pct": 6.0,
-      "source": "talair",
-      "jalali": "1405/10/10 19:58:03",
-      "time": "19:58",
+      "source": "tgju",
+      "jalali": "1405/10/10 14:07:10",
+      "time": "14:07",
       "stale": false
     },
     {
@@ -172,15 +172,15 @@
       "name": "ربع سکه",
       "unit": "هر عدد",
       "currency": "IRT",
-      "price": 72600000,
+      "price": 73000000,
       "low": 72530000,
       "high": 73240000,
-      "change_pct": 0.1,
+      "change_pct": 0.65,
       "bubble": 10219000,
-      "bubble_pct": 16.4,
-      "source": "talair",
-      "jalali": "1405/10/10 20:43:43",
-      "time": "20:43",
+      "bubble_pct": 16.3,
+      "source": "alanchand",
+      "jalali": "1405/10/10 17:05:55",
+      "time": "17:05",
       "stale": false
     }
   ],
@@ -194,7 +194,7 @@
       "price": 17670,
       "source": "tsetmc",
       "time": "04:50",
-      "stale": false,
+      "stale": true,
       "change_pct": 1.16,
       "change_source": "soodino",
       "nav": 17700,
@@ -249,11 +249,11 @@
       "id": "bar_milli",
       "name": "شمش میلی ۱ گرمی",
       "unit": "۱۸ عیار",
-      "price": 28900755,
-      "time": "04:51",
+      "price": 28903041,
+      "time": "05:21",
       "source": "milli.gallery",
       "stale": false,
-      "change_pct": 0.03,
+      "change_pct": 0.04,
       "prev_price": 28892754,
       "change_ref_date": "2026-12-31"
     },
@@ -262,7 +262,7 @@
       "name": "شمش زربد ۵ گرمی",
       "unit": "۱۸ عیار",
       "price": 131131647,
-      "time": "04:51",
+      "time": "05:21",
       "source": "zarniv.ir",
       "stale": false,
       "change_pct": 0.0,
