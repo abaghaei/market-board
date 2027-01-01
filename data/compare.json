@@ -4,8 +4,8 @@
       "symbol": "GOLD_18K_IRR",
       "name": "طلای ۱۸ عیار",
       "currency": "IRT",
-      "chg_7d": 1.87,
-      "chg_30d": -1.55
+      "chg_7d": 1.6,
+      "chg_30d": -1.81
     },
     {
       "symbol": "COIN_EMAMI_IRR",
@@ -36,5 +36,5 @@
       "chg_30d": -0.02
     }
   ],
-  "updated_iso": "2027-01-01T09:52:25.891396+03:30"
+  "updated_iso": "2027-01-01T10:21:10.451297+03:30"
 }

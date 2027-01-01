@@ -1,16 +1,16 @@
 {
-  "checked_at": "09:52",
-  "updated_iso": "2027-01-01T09:52:25.891396+03:30",
+  "checked_at": "10:21",
+  "updated_iso": "2027-01-01T10:21:10.451297+03:30",
   "usdt": [
     {
       "id": "nobitex",
       "name": "نوبیتکس",
       "en": "Nobitex",
-      "price": 303096,
-      "low": 301305,
+      "price": 303650,
+      "low": 301308,
       "high": 304994,
-      "change_pct": 0.3,
-      "ts": "09:52",
+      "change_pct": 0.25,
+      "ts": "10:21",
       "stale": false
     },
     {
@@ -21,7 +21,7 @@
       "low": 300647,
       "high": 304076,
       "change_pct": 0.76,
-      "ts": "09:52",
+      "ts": "10:21",
       "stale": false
     },
     {
@@ -33,19 +33,19 @@
       "high": 305199,
       "change_pct": 0.33,
       "ts": "09:52",
-      "stale": false
+      "stale": true
     }
   ],
-  "usdt_avg": 302355,
+  "usdt_avg": 302540,
   "usdt_min": 301011,
-  "usdt_max": 303096,
-  "usdt_spread": 2085,
-  "usdt_spread_pct": 0.69,
+  "usdt_max": 303650,
+  "usdt_spread": 2639,
+  "usdt_spread_pct": 0.88,
   "best_buy_ex": "والکس",
   "best_sell_ex": "نوبیتکس",
   "usd_price": 298800,
-  "usdt_usd_diff": 3555,
-  "usdt_usd_diff_pct": 1.19,
+  "usdt_usd_diff": 3740,
+  "usdt_usd_diff_pct": 1.25,
   "implied_usd": [
     {
       "id": "gold18",
@@ -111,8 +111,8 @@
       "bubble": null,
       "bubble_pct": null,
       "source": "bonbast",
-      "jalali": "1405/10/11 09:28:41",
-      "time": "09:28",
+      "jalali": "1405/10/11 09:56:49",
+      "time": "09:56",
       "stale": false
     },
     {
@@ -128,8 +128,8 @@
       "bubble": null,
       "bubble_pct": null,
       "source": "bonbast",
-      "jalali": "1405/10/11 09:28:41",
-      "time": "09:28",
+      "jalali": "1405/10/11 09:56:49",
+      "time": "09:56",
       "stale": false
     },
     {
@@ -193,7 +193,7 @@
       "currency": "IRT",
       "price": 17670,
       "source": "tsetmc",
-      "time": "09:51",
+      "time": "10:20",
       "stale": false,
       "change_pct": 1.16,
       "change_source": "soodino",
@@ -249,11 +249,11 @@
       "id": "bar_milli",
       "name": "شمش میلی ۱ گرمی",
       "unit": "۱۸ عیار",
-      "price": 28739592,
-      "time": "09:52",
+      "price": 28741878,
+      "time": "10:21",
       "source": "milli.gallery",
       "stale": false,
-      "change_pct": -0.53,
+      "change_pct": -0.52,
       "prev_price": 28892754,
       "change_ref_date": "2026-12-31"
     },
@@ -261,11 +261,11 @@
       "id": "bar_zarbod",
       "name": "شمش زربد ۵ گرمی",
       "unit": "۱۸ عیار",
-      "price": 130473917,
-      "time": "09:52",
+      "price": 130593034,
+      "time": "10:21",
       "source": "zarniv.ir",
       "stale": false,
-      "change_pct": -0.5,
+      "change_pct": -0.41,
       "prev_price": 131131647,
       "change_ref_date": "2026-12-31"
     }
