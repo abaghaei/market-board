@@ -1,6 +1,6 @@
 {
-  "checked_at": "23:51",
-  "updated_iso": "2027-01-01T23:51:14.996805+03:30",
+  "checked_at": "00:21",
+  "updated_iso": "2027-01-02T00:21:36.732145+03:30",
   "usdt": [
     {
       "id": "nobitex",
@@ -9,8 +9,8 @@
       "price": 300699,
       "low": 300268,
       "high": 303665,
-      "change_pct": -0.95,
-      "ts": "23:51",
+      "change_pct": -0.87,
+      "ts": "00:21",
       "stale": false
     },
     {
@@ -21,7 +21,7 @@
       "low": 300000,
       "high": 303271,
       "change_pct": -0.84,
-      "ts": "23:51",
+      "ts": "00:21",
       "stale": false
     },
     {
@@ -32,7 +32,7 @@
       "low": 300756,
       "high": 303000,
       "change_pct": 0.06,
-      "ts": "23:51",
+      "ts": "00:21",
       "stale": false
     }
   ],
@@ -111,8 +111,8 @@
       "bubble": null,
       "bubble_pct": null,
       "source": "goldapps",
-      "jalali": "1405/10/11 23:12:15",
-      "time": "23:12",
+      "jalali": "1405/10/11 23:57:09",
+      "time": "23:57",
       "stale": false
     },
     {
@@ -128,8 +128,8 @@
       "bubble": null,
       "bubble_pct": null,
       "source": "goldapps",
-      "jalali": "1405/10/11 23:12:15",
-      "time": "23:12",
+      "jalali": "1405/10/11 23:57:09",
+      "time": "23:57",
       "stale": false
     },
     {
@@ -193,7 +193,7 @@
       "currency": "IRT",
       "price": 17670,
       "source": "tsetmc",
-      "time": "23:50",
+      "time": "00:20",
       "stale": false,
       "change_pct": 1.16,
       "change_source": "soodino",
@@ -249,25 +249,25 @@
       "id": "bar_milli",
       "name": "شمش میلی ۱ گرمی",
       "unit": "۱۸ عیار",
-      "price": 28664154,
-      "time": "23:51",
+      "price": 28665297,
+      "time": "00:21",
       "source": "milli.gallery",
       "stale": false,
-      "change_pct": -0.79,
-      "prev_price": 28892754,
-      "change_ref_date": "2026-12-31"
+      "change_pct": 0.0,
+      "prev_price": 28664154,
+      "change_ref_date": "2027-01-01"
     },
     {
       "id": "bar_zarbod",
       "name": "شمش زربد ۵ گرمی",
       "unit": "۱۸ عیار",
       "price": 130271937,
-      "time": "23:51",
+      "time": "00:21",
       "source": "zarniv.ir",
       "stale": false,
-      "change_pct": -0.66,
-      "prev_price": 131131647,
-      "change_ref_date": "2026-12-31"
+      "change_pct": 0.0,
+      "prev_price": 130271937,
+      "change_ref_date": "2027-01-01"
     }
   ],
   "fx_global": [
