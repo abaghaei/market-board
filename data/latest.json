@@ -1,6 +1,6 @@
 {
-  "checked_at": "00:51",
-  "updated_iso": "2027-01-02T00:51:25.484971+03:30",
+  "checked_at": "01:21",
+  "updated_iso": "2027-01-02T01:21:22.815728+03:30",
   "usdt": [
     {
       "id": "nobitex",
@@ -9,8 +9,8 @@
       "price": 300620,
       "low": 300268,
       "high": 303665,
-      "change_pct": -0.89,
-      "ts": "00:51",
+      "change_pct": -0.84,
+      "ts": "01:21",
       "stale": false
     },
     {
@@ -21,7 +21,7 @@
       "low": 300000,
       "high": 303271,
       "change_pct": -0.84,
-      "ts": "00:51",
+      "ts": "01:21",
       "stale": false
     },
     {
@@ -32,7 +32,7 @@
       "low": 300756,
       "high": 303000,
       "change_pct": 0.06,
-      "ts": "00:51",
+      "ts": "01:21",
       "stale": false
     }
   ],
@@ -50,8 +50,8 @@
     {
       "id": "gold18",
       "name": "طلای ۱۸ عیار",
-      "implied_usd": 291058,
-      "diff_vs_usd_pct": -1.74,
+      "implied_usd": 291429,
+      "diff_vs_usd_pct": -1.61,
       "note": "بر اساس اونس جهانی"
     },
     {
@@ -83,15 +83,15 @@
       "name": "طلای ۱۸ عیار",
       "unit": "هر گرم",
       "currency": "IRT",
-      "price": 25115000,
-      "low": 25115000,
-      "high": 25115000,
-      "change_pct": -0.85,
+      "price": 25147000,
+      "low": 25147000,
+      "high": 25147000,
+      "change_pct": -0.73,
       "bubble": null,
       "bubble_pct": null,
       "source": "goldapps",
-      "jalali": "1405/10/12 00:21:47",
-      "time": "00:21",
+      "jalali": "1405/10/12 00:52:21",
+      "time": "00:52",
       "stale": false
     },
     {
@@ -100,15 +100,15 @@
       "name": "طلای ۲۴ عیار",
       "unit": "هر گرم",
       "currency": "IRT",
-      "price": 33486700,
-      "low": 33486700,
-      "high": 33486700,
-      "change_pct": -0.85,
+      "price": 33529300,
+      "low": 33529300,
+      "high": 33529300,
+      "change_pct": -0.72,
       "bubble": null,
       "bubble_pct": null,
       "source": "goldapps",
-      "jalali": "1405/10/12 00:21:47",
-      "time": "00:21",
+      "jalali": "1405/10/12 00:52:21",
+      "time": "00:52",
       "stale": false
     },
     {
@@ -172,7 +172,7 @@
       "currency": "IRT",
       "price": 17670,
       "source": "tsetmc",
-      "time": "00:50",
+      "time": "01:20",
       "stale": false
     },
     {
@@ -218,7 +218,7 @@
       "price": 28668726,
       "time": "00:51",
       "source": "milli.gallery",
-      "stale": false,
+      "stale": true,
       "change_pct": 0.02,
       "prev_price": 28664154,
       "change_ref_date": "2027-01-01"
@@ -228,7 +228,7 @@
       "name": "شمش زربد ۵ گرمی",
       "unit": "۱۸ عیار",
       "price": 130271937,
-      "time": "00:51",
+      "time": "01:21",
       "source": "zarniv.ir",
       "stale": false,
       "change_pct": 0.0,
@@ -267,8 +267,8 @@
       "bubble": null,
       "bubble_pct": null,
       "source": "alanchand",
-      "jalali": "1405/10/11 21:05:55",
-      "time": "21:05",
+      "jalali": "1405/10/12 00:56:14",
+      "time": "00:56",
       "stale": false
     },
     {
