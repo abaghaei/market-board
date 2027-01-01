@@ -11,8 +11,8 @@
       "symbol": "COIN_EMAMI_IRR",
       "name": "سکه امامی",
       "currency": "IRT",
-      "chg_7d": 2.19,
-      "chg_30d": -2.87
+      "chg_7d": 1.62,
+      "chg_30d": -3.41
     },
     {
       "symbol": "USDT_IRR",
@@ -36,5 +36,5 @@
       "chg_30d": -0.02
     }
   ],
-  "updated_iso": "2027-01-01T10:21:10.451297+03:30"
+  "updated_iso": "2027-01-01T10:51:18.829084+03:30"
 }
