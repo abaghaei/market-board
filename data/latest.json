@@ -1,16 +1,16 @@
 {
-  "checked_at": "05:21",
-  "updated_iso": "2027-01-02T05:21:11.027563+03:30",
+  "checked_at": "05:51",
+  "updated_iso": "2027-01-02T05:51:09.716998+03:30",
   "usdt": [
     {
       "id": "nobitex",
       "name": "نوبیتکس",
       "en": "Nobitex",
-      "price": 300540,
+      "price": 300500,
       "low": 300268,
       "high": 303665,
-      "change_pct": -0.89,
-      "ts": "05:20",
+      "change_pct": -0.91,
+      "ts": "05:50",
       "stale": false
     },
     {
@@ -21,7 +21,7 @@
       "low": 300000,
       "high": 303271,
       "change_pct": -0.84,
-      "ts": "05:20",
+      "ts": "05:50",
       "stale": false
     },
     {
@@ -36,22 +36,22 @@
       "stale": true
     }
   ],
-  "usdt_avg": 300749,
-  "usdt_min": 300525,
+  "usdt_avg": 300735,
+  "usdt_min": 300500,
   "usdt_max": 301181,
-  "usdt_spread": 656,
-  "usdt_spread_pct": 0.22,
-  "best_buy_ex": "بیت پین",
+  "usdt_spread": 681,
+  "usdt_spread_pct": 0.23,
+  "best_buy_ex": "نوبیتکس",
   "best_sell_ex": "والکس",
   "usd_price": 296200,
-  "usdt_usd_diff": 4549,
-  "usdt_usd_diff_pct": 1.54,
+  "usdt_usd_diff": 4535,
+  "usdt_usd_diff_pct": 1.53,
   "implied_usd": [
     {
       "id": "gold18",
       "name": "طلای ۱۸ عیار",
-      "implied_usd": 277360,
-      "diff_vs_usd_pct": -6.36,
+      "implied_usd": 277615,
+      "diff_vs_usd_pct": -6.27,
       "note": "بر اساس اونس جهانی"
     },
     {
@@ -78,8 +78,8 @@
     {
       "id": "fund_tala",
       "name": "صندوق طلا",
-      "implied_usd": 276888,
-      "diff_vs_usd_pct": -6.52,
+      "implied_usd": 277143,
+      "diff_vs_usd_pct": -6.43,
       "note": "از روی دلار طلای ۱۸ و حباب NAV"
     }
   ],
@@ -90,15 +90,15 @@
       "name": "طلای ۱۸ عیار",
       "unit": "هر گرم",
       "currency": "IRT",
-      "price": 23933000,
-      "low": 23933000,
-      "high": 23933000,
-      "change_pct": -5.52,
+      "price": 23955000,
+      "low": 23955000,
+      "high": 23955000,
+      "change_pct": -5.43,
       "bubble": null,
       "bubble_pct": null,
       "source": "goldapps",
-      "jalali": "1405/10/12 04:57:06",
-      "time": "04:57",
+      "jalali": "1405/10/12 05:21:48",
+      "time": "05:21",
       "stale": false
     },
     {
@@ -107,15 +107,15 @@
       "name": "طلای ۲۴ عیار",
       "unit": "هر گرم",
       "currency": "IRT",
-      "price": 31910700,
-      "low": 31910700,
-      "high": 31910700,
-      "change_pct": -5.52,
+      "price": 31940000,
+      "low": 31940000,
+      "high": 31940000,
+      "change_pct": -5.43,
       "bubble": null,
       "bubble_pct": null,
       "source": "goldapps",
-      "jalali": "1405/10/12 04:57:06",
-      "time": "04:57",
+      "jalali": "1405/10/12 05:21:48",
+      "time": "05:21",
       "stale": false
     },
     {
@@ -227,8 +227,8 @@
       "id": "bar_milli",
       "name": "شمش میلی ۱ گرمی",
       "unit": "۱۸ عیار",
-      "price": 27456003,
-      "time": "05:20",
+      "price": 27458289,
+      "time": "05:50",
       "source": "milli.gallery",
       "stale": false,
       "change_pct": -4.21,
