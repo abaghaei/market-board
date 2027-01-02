@@ -1,6 +1,6 @@
 {
-  "checked_at": "09:21",
-  "updated_iso": "2027-01-02T09:21:03.462756+03:30",
+  "checked_at": "09:51",
+  "updated_iso": "2027-01-02T09:51:26.637320+03:30",
   "usdt": [
     {
       "id": "nobitex",
@@ -10,7 +10,7 @@
       "low": 300268,
       "high": 303665,
       "change_pct": -1.1,
-      "ts": "09:20",
+      "ts": "09:51",
       "stale": false
     },
     {
@@ -21,7 +21,7 @@
       "low": 300000,
       "high": 303271,
       "change_pct": -0.84,
-      "ts": "09:21",
+      "ts": "09:51",
       "stale": false
     },
     {
@@ -50,8 +50,8 @@
     {
       "id": "gold18",
       "name": "طلای ۱۸ عیار",
-      "implied_usd": 291933,
-      "diff_vs_usd_pct": -1.44,
+      "implied_usd": 287866,
+      "diff_vs_usd_pct": -2.81,
       "note": "بر اساس اونس جهانی"
     },
     {
@@ -78,8 +78,8 @@
     {
       "id": "fund_tala",
       "name": "صندوق طلا",
-      "implied_usd": 291437,
-      "diff_vs_usd_pct": -1.61,
+      "implied_usd": 287377,
+      "diff_vs_usd_pct": -2.98,
       "note": "از روی دلار طلای ۱۸ و حباب NAV"
     }
   ],
@@ -90,15 +90,15 @@
       "name": "طلای ۱۸ عیار",
       "unit": "هر گرم",
       "currency": "IRT",
-      "price": 25190450,
-      "low": 25190450,
-      "high": 25190450,
-      "change_pct": -0.55,
+      "price": 24839558,
+      "low": 24839558,
+      "high": 24839558,
+      "change_pct": -1.94,
       "bubble": null,
       "bubble_pct": null,
-      "source": "alanchand",
-      "jalali": "1405/10/11 22:06:14",
-      "time": "22:06",
+      "source": "bonbast",
+      "jalali": "1405/10/12 09:26:18",
+      "time": "09:26",
       "stale": false
     },
     {
@@ -107,15 +107,15 @@
       "name": "طلای ۲۴ عیار",
       "unit": "هر گرم",
       "currency": "IRT",
-      "price": 33587300,
-      "low": 33587300,
-      "high": 33587300,
-      "change_pct": -0.55,
+      "price": 33119400,
+      "low": 33119400,
+      "high": 33119400,
+      "change_pct": -1.94,
       "bubble": null,
       "bubble_pct": null,
-      "source": "alanchand",
-      "jalali": "1405/10/11 22:06:14",
-      "time": "22:06",
+      "source": "bonbast",
+      "jalali": "1405/10/12 09:26:18",
+      "time": "09:26",
       "stale": false
     },
     {
@@ -227,11 +227,11 @@
       "id": "bar_milli",
       "name": "شمش میلی ۱ گرمی",
       "unit": "۱۸ عیار",
-      "price": 27473148,
-      "time": "09:20",
+      "price": 27456003,
+      "time": "09:51",
       "source": "milli.gallery",
       "stale": false,
-      "change_pct": -4.16,
+      "change_pct": -4.21,
       "prev_price": 28664154,
       "change_ref_date": "2027-01-01"
     },
@@ -272,15 +272,15 @@
       "name": "یورو آزاد",
       "unit": "تومان",
       "currency": "IRT",
-      "price": 312200,
-      "low": 312200,
-      "high": 312200,
-      "change_pct": -1.06,
+      "price": 312400,
+      "low": 312400,
+      "high": 312400,
+      "change_pct": -1.0,
       "bubble": null,
       "bubble_pct": null,
-      "source": "alanchand",
-      "jalali": "1405/10/12 01:41:04",
-      "time": "01:41",
+      "source": "bonbast",
+      "jalali": "1405/10/12 07:35:50",
+      "time": "07:35",
       "stale": false
     },
     {
