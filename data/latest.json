@@ -1,6 +1,6 @@
 {
-  "checked_at": "07:51",
-  "updated_iso": "2027-01-02T07:51:09.538930+03:30",
+  "checked_at": "08:21",
+  "updated_iso": "2027-01-02T08:21:12.828269+03:30",
   "usdt": [
     {
       "id": "nobitex",
@@ -10,7 +10,7 @@
       "low": 300268,
       "high": 303665,
       "change_pct": -0.92,
-      "ts": "07:50",
+      "ts": "08:20",
       "stale": false
     },
     {
@@ -21,7 +21,7 @@
       "low": 300000,
       "high": 303271,
       "change_pct": -0.84,
-      "ts": "07:50",
+      "ts": "08:20",
       "stale": false
     },
     {
@@ -228,7 +228,7 @@
       "name": "شمش میلی ۱ گرمی",
       "unit": "۱۸ عیار",
       "price": 27469719,
-      "time": "07:50",
+      "time": "08:20",
       "source": "milli.gallery",
       "stale": false,
       "change_pct": -4.17,
@@ -272,15 +272,15 @@
       "name": "یورو آزاد",
       "unit": "تومان",
       "currency": "IRT",
-      "price": 312200,
-      "low": 312200,
-      "high": 312200,
-      "change_pct": -1.06,
+      "price": 312400,
+      "low": 312400,
+      "high": 312400,
+      "change_pct": -1.0,
       "bubble": null,
       "bubble_pct": null,
-      "source": "alanchand",
-      "jalali": "1405/10/12 01:41:04",
-      "time": "01:41",
+      "source": "bonbast",
+      "jalali": "1405/10/12 07:35:50",
+      "time": "07:35",
       "stale": false
     },
     {
