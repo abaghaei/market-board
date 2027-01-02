@@ -1,6 +1,6 @@
 {
-  "checked_at": "11:06",
-  "updated_iso": "2027-01-02T11:06:56.909561+03:30",
+  "checked_at": "11:21",
+  "updated_iso": "2027-01-02T11:21:13.291671+03:30",
   "usdt": [
     {
       "id": "nobitex",
@@ -11,7 +11,7 @@
       "high": 303479,
       "change_pct": -0.85,
       "ts": "11:06",
-      "stale": false
+      "stale": true
     },
     {
       "id": "bitpin",
@@ -22,7 +22,7 @@
       "high": 303271,
       "change_pct": -0.84,
       "ts": "11:06",
-      "stale": false
+      "stale": true
     },
     {
       "id": "wallex",
@@ -230,7 +230,7 @@
       "price": 27435429,
       "time": "11:06",
       "source": "milli.gallery",
-      "stale": false,
+      "stale": true,
       "change_pct": -4.29,
       "prev_price": 28664154,
       "change_ref_date": "2027-01-01"
